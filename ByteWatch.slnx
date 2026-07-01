@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="ByteWatch/Api/Api.csproj" />
+    <Project Path="ByteWatch/App/App.csproj" />
+    <Project Path="ByteWatch/Shared/Shared.csproj" />
+  </Folder>
+</Solution>

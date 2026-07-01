@@ -1,0 +1,38 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="ByteWatch.App.Controls.MediaCard"
+            BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <Border Stroke="Gray"
+            StrokeThickness="1"
+            Padding="12"
+            Margin="0,0,0,10">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="12"/>
+            </Border.StrokeShape>
+            
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Rectangle Fill="AliceBlue" WidthRequest="60"/>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Titel"/>
+                    <Label Text="Label"/>
+                    <HorizontalStackLayout>
+                        <ProgressBar/>
+                        <Label Text="Percent"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Grid>
+    </Border>
+
+</ContentView>
