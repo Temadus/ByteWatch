@@ -41,4 +41,35 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+    <!-- Theme Colors -->
+
+    <Color x:Key="PageBackgroundColor">#181A20</Color>
+    <Color x:Key="CardBackgroundColor">#242731</Color>
+
+    <Color x:Key="CardSelectedColor">#2F3A55</Color>
+
+    <Color x:Key="PrimaryTextColor">#FFFFFF</Color>
+    <Color x:Key="SecondaryTextColor">#B8BEC9</Color>
+
+    <Color x:Key="BorderColor">#3B404B</Color>
+    
+    <!-- Accent Colors -->
+    
+    <Color x:Key="MovieAccentColor">#E53935</Color>
+    <Color x:Key="SeriesAccentColor">#8E24AA</Color>
+    <Color x:Key="AnimeAccentColor">#1E88E5</Color>
+    <Color x:Key="BookAccentColor">#008327</Color>
+
+    <!-- Progress Colors -->
+
+    <Color x:Key="ProgressBackgroundColor">#3B404B</Color>
+    <Color x:Key="ProgressFillColor">#5B8CFF</Color>
+
+    <!-- Status Colors -->
+
+    <Color x:Key="SuccessColor">#43A047</Color>
+    <Color x:Key="WarningColor">#F9A825</Color>
+    <Color x:Key="ErrorColor">#D32F2F</Color>
+
 </ResourceDictionary>

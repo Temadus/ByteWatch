@@ -2,9 +2,11 @@
                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                 x:Class="ByteWatch.App.Views.Movies.MoviesPage"
                 xmlns:controls="clr-namespace:ByteWatch.App.Controls"
+                xmlns:ViewModel="clr-namespace:ByteWatch.App.ViewModels"
                 Title="Movies"
                 BackgroundColor="{DynamicResource PageBackgroundColor}">
-    <VerticalStackLayout>
+    
+    <Grid RowDefinitions="Auto,*">
 
         <Grid>
             <Grid.ColumnDefinitions>
@@ -13,40 +15,42 @@
             </Grid.ColumnDefinitions>
 
         <Label Text="Movies" 
-               FontSize="24" 
+               Style="{StaticResource PageTitleStyle}"
+               TextColor="{StaticResource MovieAccentColor}" 
                HorizontalOptions="Center" 
                VerticalOptions="Center" />
-        
-        <Button Text="+"
-                FontSize="24"
-                HorizontalOptions="Center"/>
-
         </Grid>
 
-        <SearchBar  Grid.Row="2"
-                    Placeholder="Search Movies"
-                    Margin="20"/>
+        <controls:SectionHeader
+            Title="All Movies"
+            TextColor="{StaticResource MovieAccentColor}"
+            Category="Movie"
+            Command="{Binding SeeAllCommand}"
+            CommandParameter="{Binding Category}"/>
 
-        <controls:SectionHeader/>
-        <ScrollView HorizontalScrollBarVisibility="Default" Grid.Row="5">
-            <HorizontalStackLayout Margin="20">
-                <controls:MediaCard/>
-                <controls:MediaCard/>
-                <controls:MediaCard/>
-            </HorizontalStackLayout>
-        </ScrollView>
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding MediaItems}"
+                        HeightRequest="220">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout 
+                    Orientation="Horizontal"
+                    ItemSpacing="12"/>
+            </CollectionView.ItemsLayout>
+        
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <controls:MediaCard
+                        Title="{Binding Title}"
+                        Type="{Binding Type}"
+                        Year="{Binding Year}"
+                        Subtitle="{Binding Subtitle}"
+                        Progress="{Binding Progress}"
+                        ProgressText="{Binding ProgressText}"
+                        AccentColor="{Binding AccentColor}"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
 
-        <Label Text="Recently Added" Grid.Row="7"/>
-        <ScrollView VerticalScrollBarVisibility="Default" Grid.Row="8">
-            <VerticalStackLayout Margin="20">
-                <controls:MediaCard/>
-                <controls:MediaCard/>
-                <controls:MediaCard/>
-                <controls:MediaCard/>
-                <controls:MediaCard/>
-                <controls:MediaCard/>
-            </VerticalStackLayout>
-        </ScrollView>
+        </CollectionView>
 
-    </VerticalStackLayout>
+    </Grid>
 </ContentPage>

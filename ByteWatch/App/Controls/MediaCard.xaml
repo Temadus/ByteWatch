@@ -1,38 +1,81 @@
-<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-            x:Class="ByteWatch.App.Controls.MediaCard"
-            BackgroundColor="{DynamicResource PageBackgroundColor}">
+<ContentView    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                x:Class="ByteWatch.App.Controls.MediaCard"
+                BackgroundColor="{DynamicResource PageBackgroundColor}">
 
-    <Border Stroke="Gray"
-            StrokeThickness="1"
-            Padding="12"
-            Margin="0,0,0,10">
 
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="12"/>
-            </Border.StrokeShape>
+    <Border Style="{StaticResource MediaCardBorderStyle}"
+            StrokeShape="RoundRectangle 12"
+            WidthRequest="140"
+            HeightRequest="210">
+
+        <!-- Prepared a click, will add function later -->
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding Command}"/>
+        </Border.GestureRecognizers>
             
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="80"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
+        <VerticalStackLayout Spacing="6" Padding="8">
+            <!-- Title -->
+            <Label  Text="{Binding Title}"
+                    Style="{StaticResource CardTitleStyle}"
+                    FontSize="14"
+                    LineBreakMode="TailTruncation"
+                    HorizontalOptions="Center"/>
 
-                <Rectangle Fill="AliceBlue" WidthRequest="60"/>
-                <VerticalStackLayout Grid.Column="1">
-                    <Label Text="Titel"/>
-                    <Label Text="Label"/>
-                    <HorizontalStackLayout>
-                        <ProgressBar/>
-                        <Label Text="Percent"/>
-                    </HorizontalStackLayout>
-                </VerticalStackLayout>
+            <!-- Poster -->
+            <Border HeightRequest="100"
+                    StrokeThickness="0"
+                    Background="{Binding AccentColor}">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8"/>
+                    </Border.StrokeShape>
+
+                    <Label  Text="🎬"
+                            FontSize="32"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+            </Border>
+
+            <!-- Meta Info -->
+            <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
+                <!-- Type -->
+                <Label  Text="{Binding Type}"
+                        TextColor="{Binding AccentColor}"
+                        FontSize="10"/>
+
+                <Label Text="•" FontSize="10"/>
+
+                <!-- Year -->
+                <Label  Text="{Binding Year}"
+                        Style="{StaticResource BodyTextStyle}"
+                        FontSize="10"/>
+
+                <Label Text="•" FontSize="10"/>
+
+                <!-- Rating -->
+                <Label  Text="{Binding RatingText}"
+                        Style="{StaticResource BodyTextStyle}"
+                        FontSize="10"/>
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto">
+            <!-- Progress -->
+                <ProgressBar    Grid.Column="0"
+                                Progress="{Binding Progress}"
+                                HeightRequest="4"
+                                ProgressColor="{Binding AccentColor}"
+                                BackgroundColor="{StaticResource ProgressBackgroundColor}"/>
+
+                <!-- Percent -->    
+                <Label  Grid.Column="1"
+                        Text="{Binding ProgressText}"
+                        Style="{StaticResource BodyTextStyle}"
+                        FontSize="10"
+                        Margin="10,0,0,0"
+                        Opacity="0.7"/>
             </Grid>
-    </Border>
 
+        </VerticalStackLayout>
+    </Border>
 </ContentView>

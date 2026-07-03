@@ -3,28 +3,26 @@
             x:Class="ByteWatch.App.Controls.SectionHeader"
             BackgroundColor="{DynamicResource PageBackgroundColor}">
 
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="10"/>
-        </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
+    <Grid   ColumnDefinitions="*,Auto"
+            Padding="16,8">
 
-        <Label Text="Continue Watching"
-                FontSize="18"
-                FontAttributes="Bold"
-                Margin="20"/>
+        <!-- Title -->
+        <Label  Text="{Binding Title}"
+                Style="{StaticResource SectionHeaderStyle}"
+                TextColor="{Binding TextColor}"/>
 
-        <Button Text="see all"
-                FontSize="18"
-                Grid.Column="1"
-                Margin="20"/>
+        <!-- See All (Clickable) -->
+        <Grid Grid.Column="1">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer
+                    Command="{Binding Command}"
+                    CommandParameter="{Binding Category}"/>
+            </Grid.GestureRecognizers>
 
-        <Label  Text="-------------------"
-                Grid.Row="1"
-                Margin="20"/>
+            <Label  Text="{Binding SeeAllText}"
+                    TextColor="{Binding TextColor}"
+                    Opacity="0.9"
+                    VerticalOptions="Center"/>
+        </Grid>
     </Grid>  
 </ContentView>
