@@ -1,42 +1,40 @@
-<ContentPage    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-                x:Class="ByteWatch.App.Views.Movies.MoviesPage"
-                xmlns:controls="clr-namespace:ByteWatch.App.Controls"
-                xmlns:ViewModel="clr-namespace:ByteWatch.App.ViewModels"
-                Title="Movies"
-                BackgroundColor="{DynamicResource PageBackgroundColor}">
-    
-    <Grid RowDefinitions="Auto,*">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:ByteWatch.App.Controls"
+    x:Class="ByteWatch.App.Views.Movies.MoviesPage"
+    BackgroundColor="{DynamicResource PageBackgroundColor}">
 
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
+    <Grid RowDefinitions="Auto,Auto,*">
 
-        <Label Text="Movies" 
-               Style="{StaticResource PageTitleStyle}"
-               TextColor="{StaticResource MovieAccentColor}" 
-               HorizontalOptions="Center" 
-               VerticalOptions="Center" />
-        </Grid>
+        <!-- TITLE -->
+        <Label
+            Grid.Row="0"
+            Text="Movies"
+            Style="{StaticResource PageTitleStyle}"
+            TextColor="{StaticResource MovieAccentColor}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center" />
 
+        <!-- SECTION HEADER -->
         <controls:SectionHeader
+            Grid.Row="1"
             Title="All Movies"
             TextColor="{StaticResource MovieAccentColor}"
             Category="Movie"
             Command="{Binding SeeAllCommand}"
-            CommandParameter="{Binding Category}"/>
+            CommandParameter="{Binding Category}" />
 
-        <CollectionView Grid.Row="1"
-                        ItemsSource="{Binding MediaItems}"
-                        HeightRequest="220">
+        <!-- COLLECTION -->
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding MediaItems}"
+            HeightRequest="220">
+
             <CollectionView.ItemsLayout>
-                <LinearItemsLayout 
-                    Orientation="Horizontal"
-                    ItemSpacing="12"/>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="12"/>
             </CollectionView.ItemsLayout>
-        
+
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <controls:MediaCard
@@ -46,7 +44,7 @@
                         Subtitle="{Binding Subtitle}"
                         Progress="{Binding Progress}"
                         ProgressText="{Binding ProgressText}"
-                        AccentColor="{Binding AccentColor}"/>
+                        AccentColor="{Binding AccentColor}" />
                 </DataTemplate>
             </CollectionView.ItemTemplate>
 

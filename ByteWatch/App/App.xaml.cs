@@ -1,16 +1,11 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
-namespace ByteWatch.App;
+﻿namespace ByteWatch.App;
 
 public partial class App : Application
 {
-	public App()
+	public App(AppShell shell)
 	{
 		InitializeComponent();
-	}
-
-	protected override Window CreateWindow(IActivationState? activationState)
-	{
-		return new Window(new AppShell());
+		
+		MainPage = shell;
 	}
 }

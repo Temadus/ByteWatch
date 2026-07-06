@@ -1,12 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                 x:Class="ByteWatch.App.Views.Home.HomePage"
-                Title="Home"
                 BackgroundColor="{DynamicResource PageBackgroundColor}">
-    <StackLayout>
-        <Label Text="Welcome to ByteWatch!" 
-               FontSize="24" 
-               HorizontalOptions="Center" 
-               VerticalOptions="Center" />
-    </StackLayout>
+
+    <VerticalStackLayout
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Spacing="20">
+        
+            <Label  Text="ByteWatch Home"
+                    FontSize="28"
+                    HorizontalOptions="Center"/>
+
+            <Label  Text="Welcome"
+                    Opacity="0.7"
+                    HorizontalOptions="Center"/>
+                    
+        </VerticalStackLayout>
 </ContentPage>

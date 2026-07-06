@@ -8,6 +8,12 @@
     xmlns:movies="clr-namespace:ByteWatch.App.Views.Movies"
     Title="ByteWatch.App">
 
+    <FlyoutItem Title="Home">
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate home:HomePage}" />
+    </FlyoutItem>
+
     <FlyoutItem Title="Movies">
         <ShellContent
             Title="Movies"

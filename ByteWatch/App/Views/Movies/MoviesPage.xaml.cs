@@ -4,9 +4,9 @@ namespace ByteWatch.App.Views.Movies;
 
 public partial class MoviesPage : ContentPage
 {
-    public MoviesPage()
+    public MoviesPage(MovieViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new MovieViewModel();
+        BindingContext = viewModel;
     }
 }

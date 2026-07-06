@@ -7,6 +7,9 @@ public class MediaService
 {
     private readonly IMediaDataSource _dataSource;
 
+    private List<MediaItem> _mediaItems = new();
+    private bool _isInitialized;
+
     public MediaService(IMediaDataSource dataSource)
     {
         _dataSource = dataSource;
@@ -14,12 +17,13 @@ public class MediaService
 
     public List<MediaItem> GetAll()
     {
-        return _dataSource.GetAllMedia();
+        EnsureInitialized();
+        return _mediaItems;
     }
 
     public List<MediaItem> GetFiltered(MediaFilter filter)
     {
-        var items = _dataSource.GetAllMedia();
+        var items = _mediaItems.ToList();
 
         // type filter
         if(filter.Type != null)
@@ -39,7 +43,7 @@ public class MediaService
         }
 
         // search filter
-        if(filter.Type != null)
+        if(filter.SearchText != null)
         {
             items = items
                 .Where(x => x.Title.Contains(filter.SearchText,
@@ -56,5 +60,19 @@ public class MediaService
         }
 
         return items;
+    }
+
+    public async Task InitializeAsync()
+    {
+        _mediaItems = _dataSource.GetAllMedia();
+        _isInitialized = true;
+
+        await Task.CompletedTask;
+    }
+
+    private void EnsureInitialized()
+    {
+        if (!_isInitialized)
+            throw new InvalidOperationException("MediaService not initialized yet.");
     }
 }
