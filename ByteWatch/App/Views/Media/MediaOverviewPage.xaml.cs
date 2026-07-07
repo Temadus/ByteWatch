@@ -35,4 +35,27 @@ public partial class MediaOverviewPage : ContentPage
 
         BindingContext = new MediaOverviewViewModel(_mediaService, filter, _uiSettings);
     }
+
+    protected override void OnSizeAllocated(double width, double height)
+    {
+        base.OnSizeAllocated(width, height);
+    
+        UpdateGridColumns(width);
+    }
+
+    private void UpdateGridColumns(double width)
+    {
+        if (width <= 0)
+            return;
+
+        var cardWidth = _uiSettings.MediaCardWitdh;
+        var spacing = _uiSettings.MediaCardSpacing;
+
+        var columns = (int)(width / (cardWidth + spacing));
+
+        if (columns < 1)
+            columns = 1;
+
+            MediaGridLayout.Span = columns;
+    }
 }

@@ -11,12 +11,14 @@
                     Margin="12,10,12,0"/>
         
         <!-- Grid -->
-        <CollectionView Grid.Row="1"
+        <CollectionView x:Name="MediaCollection"
+                        Grid.Row="1"
                         ItemsSource="{Binding Items}">
                 <CollectionView.ItemsLayout>
                     <GridItemsLayout
+                        x:Name="MediaGridLayout"
                         Orientation="Vertical"
-                        Span="4"/>
+                        Span="1"/>
                 </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>

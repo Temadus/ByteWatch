@@ -19,9 +19,9 @@ public class UISettings
         if (DeviceInfo.Idiom == DeviceIdiom.Phone)
         {
             MediaCardWitdh = 90;
-            MediaCardTitleFontSize = 12;
-            MediaCardMetaFontSize = 9;
-            MediaCardSpacing = 8;
+            MediaCardTitleFontSize = 10;
+            MediaCardMetaFontSize = 8;
+            MediaCardSpacing = 5;
         }
         else if (DeviceInfo.Idiom == DeviceIdiom.Tablet)
         {
