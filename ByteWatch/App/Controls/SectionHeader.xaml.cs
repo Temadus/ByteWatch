@@ -100,4 +100,12 @@ public partial class SectionHeader : ContentView
         get => (object)GetValue(CommandParameterProperty);
         set => SetValue(CommandParameterProperty, value);
     }
+
+    private void OnSeeAllTapped(object? sender, TappedEventArgs e)
+    {
+        if (Command?.CanExecute(Category) == true)
+        {
+            Command.Execute(Category);
+        }
+    }
 }

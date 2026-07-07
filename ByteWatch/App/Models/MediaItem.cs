@@ -19,6 +19,6 @@ public class MediaItem
     public string RatingText { get; set; } = "";
     public double Progress { get; set; }
     public string ProgressText { get; set; } = "";
-    public Color AccentColor { get; set; }
-    public ICommand Command { get; set; }
+    public Color AccentColor { get; set; } = Colors.White;
+    public ICommand? Command { get; set; }
 }

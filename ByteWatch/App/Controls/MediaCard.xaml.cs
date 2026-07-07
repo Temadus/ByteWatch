@@ -1,10 +1,19 @@
 using System.Windows.Input;
 using ByteWatch.App.Models;
+using ByteWatch.App.Services.UI;
 
 namespace ByteWatch.App.Controls;
 
 public partial class MediaCard : ContentView
 {
+    private UISettings Settings =>
+        Application.Current?
+            .Handler?
+            .MauiContext?
+            .Services
+            .GetService<UISettings>()
+        ?? throw new InvalidOperationException("UISettings not registered.");
+
     public MediaCard()
     {
         InitializeComponent();
@@ -22,11 +31,11 @@ public partial class MediaCard : ContentView
 
     // Type
     public static readonly BindableProperty TypeProperty =
-        BindableProperty.Create(nameof(Type), typeof(MediaItem), typeof(MediaCard));
+        BindableProperty.Create(nameof(Type), typeof(MediaItem.MediaType), typeof(MediaCard));
     
-    public MediaItem Type
+    public MediaItem.MediaType Type
     {
-        get => (MediaItem)GetValue(TypeProperty);
+        get => (MediaItem.MediaType)GetValue(TypeProperty);
         set => SetValue(TypeProperty,value);
     }
 
@@ -99,4 +108,133 @@ public partial class MediaCard : ContentView
         get => (ICommand)GetValue(CommandProperty);
         set => SetValue(CommandProperty, value);
     }
+
+    // Card size (depending on device)
+    #region CardSize
+    public static readonly BindableProperty CardWidthProperty =
+    BindableProperty.Create(
+        nameof(CardWidth),
+        typeof(double),
+        typeof(MediaCard),
+        0.0
+    );
+
+    public double CardWidth
+    {
+        get
+        {
+            var value = (double)GetValue(CardWidthProperty);
+
+            return value > 0
+                ? value
+                : Settings.MediaCardWitdh;
+        }
+        set => SetValue(CardWidthProperty, value);
+    }
+
+    public static readonly BindableProperty CardHeightProperty =
+    BindableProperty.Create(
+        nameof(CardHeight),
+        typeof(double),
+        typeof(MediaCard),
+        0.0
+    );
+
+    public double CardHeight
+    {
+        get
+        {
+            var value = (double)GetValue(CardHeightProperty);
+
+            return value > 0
+                ? value
+                : Settings.MediaCardHeight;
+        }
+        set => SetValue(CardHeightProperty, value);
+    }
+
+    public static readonly BindableProperty CardPosterHeightProperty =
+    BindableProperty.Create(
+        nameof(CardPosterHeight),
+        typeof(double),
+        typeof(MediaCard),
+        0.0
+    );
+
+    public double CardPosterHeight
+    {
+        get
+        {
+            var value = (double)GetValue(CardPosterHeightProperty);
+
+            return value > 0
+                ? value
+                : Settings.MediaCardPosterHeight;
+        }
+        set => SetValue(CardPosterHeightProperty, value);
+    }
+
+    public static readonly BindableProperty CardTitleFontSizeProperty =
+    BindableProperty.Create(
+        nameof(CardTitleFontSize),
+        typeof(double),
+        typeof(MediaCard),
+        0.0
+    );
+
+    public double CardTitleFontSize
+    {
+        get
+        {
+            var value = (double)GetValue(CardTitleFontSizeProperty);
+
+            return value > 0
+                ? value
+                : Settings.MediaCardTitleFontSize;
+        }
+        set => SetValue(CardTitleFontSizeProperty, value);
+    }
+
+    public static readonly BindableProperty CardMetaFontSizeProperty =
+    BindableProperty.Create(
+        nameof(CardMetaFontSize),
+        typeof(double),
+        typeof(MediaCard),
+        0.0
+    );
+
+    public double CardMetaFontSize
+    {
+        get
+        {
+            var value = (double)GetValue(CardMetaFontSizeProperty);
+
+            return value > 0
+                ? value
+                : Settings.MediaCardMetaFontSize;
+        }
+        set => SetValue(CardMetaFontSizeProperty, value);
+    }
+
+    public static readonly BindableProperty CardSpacingProperty =
+    BindableProperty.Create(
+        nameof(CardSpacing),
+        typeof(double),
+        typeof(MediaCard),
+        0.0
+        );
+    
+    public double CardSpacing
+    {
+        get
+        {
+            var value = (double)GetValue(CardSpacingProperty);
+
+            return value > 0
+                ? value
+                : Settings.MediaCardSpacing;
+        }
+        set => SetValue(CardSpacingProperty, value);
+    }
+    #endregion
 }

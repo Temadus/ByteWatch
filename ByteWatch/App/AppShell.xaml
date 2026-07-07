@@ -6,18 +6,28 @@
     xmlns:local="clr-namespace:ByteWatch.App"
     xmlns:home="clr-namespace:ByteWatch.App.Views.Home"
     xmlns:movies="clr-namespace:ByteWatch.App.Views.Movies"
+    xmlns:media="clr-namespace:ByteWatch.App.Views.Media"
     Title="ByteWatch.App">
 
     <FlyoutItem Title="Home">
         <ShellContent
             Title="Home"
+            Route="HomePage"
             ContentTemplate="{DataTemplate home:HomePage}" />
     </FlyoutItem>
 
     <FlyoutItem Title="Movies">
         <ShellContent
             Title="Movies"
+            Route="MoviesPage"
             ContentTemplate="{DataTemplate movies:MoviesPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Explore">
+        <ShellContent
+            Title="Explore"
+            Route="MediaOverviewPage"
+            ContentTemplate="{DataTemplate media:MediaOverviewPage}"/>
     </FlyoutItem>
 
 </Shell>

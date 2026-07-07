@@ -18,7 +18,9 @@ public class MediaService
     public List<MediaItem> GetAll()
     {
         EnsureInitialized();
-        return _mediaItems;
+        return _mediaItems
+            .OrderBy(x => x.Title)
+            .ToList();
     }
 
     public List<MediaItem> GetFiltered(MediaFilter filter)

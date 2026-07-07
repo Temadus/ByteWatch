@@ -22,8 +22,7 @@
             Title="All Movies"
             TextColor="{StaticResource MovieAccentColor}"
             Category="Movie"
-            Command="{Binding SeeAllCommand}"
-            CommandParameter="{Binding Category}" />
+            Command="{Binding SeeAllCommand}"/>
 
         <!-- COLLECTION -->
         <CollectionView

@@ -1,11 +1,19 @@
-﻿namespace ByteWatch.App;
+﻿using ByteWatch.App.Views;
+
+namespace ByteWatch.App;
 
 public partial class App : Application
 {
-	public App(AppShell shell)
+	private readonly LoadingPage _loadingPage;
+	public App(LoadingPage loadingPage)
 	{
 		InitializeComponent();
 		
-		MainPage = shell;
+		_loadingPage = loadingPage;
+	}
+
+	protected override Window CreateWindow(IActivationState? activationState)
+	{
+		return new Window(_loadingPage);
 	}
 }

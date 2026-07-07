@@ -14,9 +14,7 @@
         <!-- See All (Clickable) -->
         <Grid Grid.Column="1">
             <Grid.GestureRecognizers>
-                <TapGestureRecognizer
-                    Command="{Binding Command}"
-                    CommandParameter="{Binding Category}"/>
+                <TapGestureRecognizer Tapped="OnSeeAllTapped"/>
             </Grid.GestureRecognizers>
 
             <Label  Text="{Binding SeeAllText}"

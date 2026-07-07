@@ -5,18 +5,23 @@
             BackgroundColor="{DynamicResource PageBackgroundColor}">
 
     <Grid   RowDefinitions="Auto,*">
-        <SearchBar  Placeholder="Search"
-                    Margin="10"/>
+
+        <!-- Search Bar -->
+        <SearchBar  Placeholder="Search movies, series..."
+                    Margin="12,10,12,0"/>
+        
+        <!-- Grid -->
         <CollectionView Grid.Row="1"
-                        ItemsSource="{Binding MediaItems}">
+                        ItemsSource="{Binding Items}">
                 <CollectionView.ItemsLayout>
                     <GridItemsLayout
                         Orientation="Vertical"
-                        Span="10"/>
+                        Span="4"/>
                 </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <controls:MediaCard
+                        CardWidth="{OnIdiom Phone=90, Desktop=140}"
                         Title="{Binding Title}"
                         Type="{Binding Type}"
                         Year="{Binding Year}"

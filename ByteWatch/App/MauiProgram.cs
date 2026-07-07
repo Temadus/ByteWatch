@@ -1,6 +1,8 @@
 ﻿using ByteWatch.App.Data;
 using ByteWatch.App.Services;
 using ByteWatch.App.Services.Initialization;
+using ByteWatch.App.Services.Navigation;
+using ByteWatch.App.Services.UI;
 using ByteWatch.App.ViewModels;
 using ByteWatch.App.Views;
 using Microsoft.Extensions.Logging;
@@ -25,13 +27,19 @@ public static class MauiProgram
 		builder.Services.AddSingleton<App>();
 
 		builder.Services.AddSingleton<IMediaDataSource, SampleMediaDataSource>();
+		builder.Services.AddSingleton<UISettings>();
+
 		builder.Services.AddSingleton<MediaService>();
+
+		builder.Services.AddSingleton<INavigationService, NavigationService>();
 
 		builder.Services.AddSingleton<StartupService>();
 		builder.Services.AddSingleton<IInitializationTask, MediaInitializationTask>();
-		
+		builder.Services.AddSingleton<IInitializationTask, DeviceInitializationTask>();
+
 		builder.Services.AddSingleton<MovieViewModel>();
 
+		builder.Services.AddTransient<Views.LoadingPage>();
 		builder.Services.AddTransient<Views.Home.HomePage>();
 		builder.Services.AddTransient<Views.Movies.MoviesPage>();
 
