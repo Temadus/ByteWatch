@@ -20,5 +20,6 @@ public class MediaItem
     public double Progress { get; set; }
     public string ProgressText { get; set; } = "";
     public Color AccentColor { get; set; } = Colors.White;
+    public string? PosterUrl { get; set; }
     public ICommand? Command { get; set; }
 }

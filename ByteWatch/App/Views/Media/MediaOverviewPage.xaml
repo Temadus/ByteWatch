@@ -25,6 +25,7 @@
                     <controls:MediaCard
                         CardWidth="{OnIdiom Phone=90, Desktop=140}"
                         Title="{Binding Title}"
+                        PosterUrl="{Binding PosterUrl}"
                         Type="{Binding Type}"
                         Year="{Binding Year}"
                         Subtitle="{Binding Subtitle}"

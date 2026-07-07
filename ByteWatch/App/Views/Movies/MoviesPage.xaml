@@ -38,6 +38,7 @@
                 <DataTemplate>
                     <controls:MediaCard
                         Title="{Binding Title}"
+                        PosterUrl="{Binding PosterUrl}"
                         Type="{Binding Type}"
                         Year="{Binding Year}"
                         Subtitle="{Binding Subtitle}"

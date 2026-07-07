@@ -28,16 +28,20 @@
             <!-- Poster -->
             <Border HeightRequest="{Binding CardPosterHeight, Source={x:Reference Root}}"
                     StrokeThickness="0"
-                    Background="{Binding AccentColor}">
+                    Background="Transparent">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="8"/>
                     </Border.StrokeShape>
 
-                    <Label  Text="🎬"
-                            FontSize="32"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"/>
+                    <Grid>
+                        <!-- Poster Image -->
+                        <Image
+                            Source="{Binding PosterImage, Source={x:Reference Root}}"
+                            Aspect="AspectFill"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Fill"/>
+                    </Grid>
             </Border>
 
             <!-- Meta Info -->

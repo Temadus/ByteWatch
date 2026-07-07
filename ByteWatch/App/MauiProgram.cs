@@ -26,9 +26,12 @@ public static class MauiProgram
 		builder.Services.AddSingleton<AppShell>();
 		builder.Services.AddSingleton<App>();
 
+		#region Data / Model
 		builder.Services.AddSingleton<IMediaDataSource, SampleMediaDataSource>();
 		builder.Services.AddSingleton<UISettings>();
+		#endregion 
 
+		#region Services
 		builder.Services.AddSingleton<MediaService>();
 
 		builder.Services.AddSingleton<INavigationService, NavigationService>();
@@ -37,11 +40,18 @@ public static class MauiProgram
 		builder.Services.AddSingleton<IInitializationTask, MediaInitializationTask>();
 		builder.Services.AddSingleton<IInitializationTask, DeviceInitializationTask>();
 
-		builder.Services.AddSingleton<MovieViewModel>();
+		builder.Services.AddSingleton<PosterService>();
+		#endregion
 
+		#region ViewModel
+		builder.Services.AddSingleton<MovieViewModel>();
+		#endregion
+
+		#region Views
 		builder.Services.AddTransient<Views.LoadingPage>();
 		builder.Services.AddTransient<Views.Home.HomePage>();
 		builder.Services.AddTransient<Views.Movies.MoviesPage>();
+		#endregion
 
 #if DEBUG
 		builder.Logging.AddDebug();
