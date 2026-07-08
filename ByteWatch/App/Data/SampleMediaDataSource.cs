@@ -14,6 +14,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Movie,
             Year = "2014",
             Subtitle = "Christopher Nolan",
+            Description =
+                "A team of explorers travels through a wormhole near Saturn in search of a new home for humanity.",
             Progress = 0.65,
             ProgressText = "65%",
             RatingText = "★ 8.8",
@@ -26,6 +28,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Series,
             Year = "2017",
             Subtitle = "Netflix",
+            Description =
+                "",
             Progress = 0.30,
             ProgressText = "30%",
             RatingText = "★ 9.0",
@@ -38,6 +42,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Series,
             Year = "2008",
             Subtitle = "AMC",
+            Description =
+                "A mysterious story about time, family and the consequences of human decisions.",
             Progress = 1.00,
             ProgressText = "100%",
             RatingText = "★ 9.5",
@@ -50,6 +56,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Movie,
             Year = "2008",
             Subtitle = "Christopher Nolan",
+            Description =
+                "A mysterious story about time, family and the consequences of human decisions.",
             Progress = 0.90,
             ProgressText = "90%",
             RatingText = "★ 9.0",
@@ -62,6 +70,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Movie,
             Year = "2010",
             Subtitle = "Christopher Nolan",
+            Description =
+                "A mysterious story about time, family and the consequences of human decisions.",
             Progress = 0.15,
             ProgressText = "15%",
             RatingText = "★ 8.8",
@@ -74,6 +84,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Series,
             Year = "2021",
             Subtitle = "Netflix",
+            Description =
+                "A mysterious story about time, family and the consequences of human decisions.",
             Progress = 0.55,
             ProgressText = "55%",
             RatingText = "★ 9.0",
@@ -86,6 +98,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Series,
             Year = "2019",
             Subtitle = "Netflix",
+            Description =
+                "A mysterious story about time, family and the consequences of human decisions.",
             Progress = 0.10,
             ProgressText = "10%",
             RatingText = "★ 8.1",
@@ -98,6 +112,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Movie,
             Year = "2023",
             Subtitle = "Christopher Nolan",
+            Description =
+                "A mysterious story about time, family and the consequences of human decisions.",
             Progress = 0.00,
             ProgressText = "0%",
             RatingText = "★ 8.5"
@@ -109,6 +125,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Movie,
             Year = "2021",
             Subtitle = "Denis Villeneuve",
+            Description =
+                "A mysterious story about time, family and the consequences of human decisions.",
             Progress = 0.45,
             ProgressText = "45%",
             RatingText = "★ 8.3"
@@ -120,6 +138,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Series,
             Year = "2016",
             Subtitle = "Netflix",
+            Description =
+                "A mysterious story about time, family and the consequences of human decisions.",
             Progress = 0.80,
             ProgressText = "80%",
             RatingText = "★ 8.7"
@@ -131,6 +151,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Movie,
             Year = "2001",
             Subtitle = "Peter Jackson",
+            Description =
+                "A mysterious story about time, family and the consequences of human decisions.",
             Progress = 1.00,
             ProgressText = "100%",
             RatingText = "★ 8.9"
@@ -142,6 +164,8 @@ public class SampleMediaDataSource : IMediaDataSource
             Type = MediaData.MediaType.Series,
             Year = "2010",
             Subtitle = "BBC",
+            Description =
+                "A mysterious story about time, family and the consequences of human decisions.",
             Progress = 0.25,
             ProgressText = "25%",
             RatingText = "★ 9.1"

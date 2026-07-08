@@ -2,6 +2,7 @@ using System.Text.Json;
 using ByteWatch.App.Views.Home;
 using ByteWatch.App.Views.Movies;
 using ByteWatch.App.Views.Media;
+using ByteWatch.App.Views.Media.Detail;
 using ByteWatch.App.Services;
 
 namespace ByteWatch.App.Services.Navigation;
@@ -28,5 +29,19 @@ public class NavigationService : INavigationService
         var json = Uri.EscapeDataString(JsonSerializer.Serialize(filter));
 
         await Shell.Current.GoToAsync($"{nameof(MediaOverviewPage)}?Filter={json}");
+    }
+
+    public async Task GoToMediaDetailAsync(string mediaId)
+    {
+        await Shell.Current.GoToAsync(
+            nameof(MediaDetailPage),
+            new Dictionary<string, object>
+            {
+                {
+                    "MediaId",
+                    mediaId
+                }
+            }
+        );
     }
 }

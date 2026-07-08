@@ -1,0 +1,50 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using ByteWatch.App.Data;
+using ByteWatch.App.Models;
+
+namespace ByteWatch.App.ViewModels;
+
+public class MediaDetailViewModel : INotifyPropertyChanged
+{
+    private readonly IMediaDataSource _dataSource;
+
+    public MediaDetailViewModel(IMediaDataSource dataSource)
+    {
+        _dataSource = dataSource;
+    }
+
+    private MediaData? _media;
+
+    public string Title =>
+        _media?.Title ?? "";
+
+    public string? PosterUrl =>
+        _media?.PosterUrl ?? "";
+
+    public string Description =>
+        _media?.Description ?? "";
+
+    public MediaData.MediaType Type =>
+        _media?.Type ?? MediaData.MediaType.Movie;
+
+    public async Task LoadAsync(string id)
+    {
+        _media = await _dataSource.GetMediaDataByIdAsync(id);
+
+        OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(PosterUrl));
+        OnPropertyChanged(nameof(Description));
+        OnPropertyChanged(nameof(Type));
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(
+            this,
+            new PropertyChangedEventArgs(propertyName)
+        );
+    }
+}

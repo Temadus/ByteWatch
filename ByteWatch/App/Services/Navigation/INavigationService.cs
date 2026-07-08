@@ -7,4 +7,5 @@ public interface INavigationService
     Task GoBackAsync();
 
     Task GoToMediaOverviewAsync(MediaFilter filter);
+    Task GoToMediaDetailAsync(string mediaId);
 }

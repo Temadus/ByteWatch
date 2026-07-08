@@ -1,5 +1,4 @@
 using ByteWatch.App.Services.Initialization;
-using Microsoft.VisualBasic;
 
 namespace ByteWatch.App.Services;
 

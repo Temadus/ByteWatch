@@ -1,18 +1,21 @@
 using ByteWatch.App.Data;
 using ByteWatch.App.Models;
+using ByteWatch.App.Services.Navigation;
 
 namespace ByteWatch.App.Services;
 
 public class MediaService
 {
     private readonly IMediaDataSource _dataSource;
+    private readonly INavigationService _navigationService;
 
     private List<MediaItem> _mediaItems = new();
     private bool _isInitialized;
 
-    public MediaService(IMediaDataSource dataSource)
+    public MediaService(IMediaDataSource dataSource, INavigationService navigationService)
     {
         _dataSource = dataSource;
+        _navigationService = navigationService;
     }
 
     public Task<List<MediaItem>> GetAllAsync()
@@ -83,7 +86,12 @@ public class MediaService
                 Progress = media.Progress,
                 ProgressText = media.ProgressText,
                 AccentColor = media.AccentColor,
-                PosterUrl = media.PosterUrl
+                PosterUrl = media.PosterUrl,
+
+                Command = new Command(async () =>
+                {
+                    await _navigationService.GoToMediaDetailAsync(media.Id);
+                })
             })
             .ToList();
         

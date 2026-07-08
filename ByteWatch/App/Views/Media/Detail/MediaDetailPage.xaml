@@ -12,7 +12,7 @@
 
             <!-- Header -->
             <sections:MediaHeaderSection
-                Title="{Binding MediaTitle}"
+                Title="{Binding Title}"
                 PosterUrl="{Binding PosterUrl}"
                 Description="{Binding Description}"/>
 

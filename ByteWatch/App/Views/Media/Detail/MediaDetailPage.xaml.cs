@@ -1,15 +1,24 @@
+using ByteWatch.App.ViewModels;
+
 namespace ByteWatch.App.Views.Media.Detail;
 
+[QueryProperty(nameof(MediaId), "MediaId")]
 public partial class MediaDetailPage : ContentPage
 {
-    public MediaDetailPage()
+    private readonly MediaDetailViewModel _viewModel;
+
+    public MediaDetailPage(MediaDetailViewModel viewModel)
     {
         InitializeComponent();
 
-        BindingContext = this;
+        BindingContext = _viewModel = viewModel;
     }
 
-    public string MediaTitle { get; set; } = "Title";
-    public string PosterUrl { get; set; } = "";
-    public string Description { get; set; } = "Description";
+    public string MediaId
+    {
+        set
+        {
+            _ = _viewModel.LoadAsync(value);
+        }
+    }
 }
