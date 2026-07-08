@@ -4,16 +4,9 @@ namespace ByteWatch.App.Models;
 
 public class MediaItem
 {
-    public enum MediaType
-    {
-        Movie,
-        Series,
-        Anime,
-        Book
-    }
-
+    public string Id { get; set; } = "";
     public string Title { get; set; } = "";
-    public MediaType Type { get; set; }
+    public MediaData.MediaType Type { get; set; }
     public string Year { get; set; } = "";
     public string Subtitle { get; set; } = "";
     public string RatingText { get; set; } = "";

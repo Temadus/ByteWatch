@@ -4,5 +4,7 @@ namespace ByteWatch.App.Data;
 
 public interface IMediaDataSource
 {
-    List<MediaItem> GetAllMedia();
+    Task<List<MediaData>> GetAllMediaAsync();
+
+    Task<MediaData?> GetMediaDataByIdAsync(string id);
 }

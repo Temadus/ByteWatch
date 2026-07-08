@@ -1,6 +1,7 @@
 <ContentView    x:Name="Root"
                 xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:controls="clr-namespace:ByteWatch.App.Controls"
                 x:Class="ByteWatch.App.Controls.MediaCard"
                 BackgroundColor="{DynamicResource PageBackgroundColor}">
 
@@ -26,45 +27,30 @@
                     HorizontalOptions="Center"/>
 
             <!-- Poster -->
-            <Border HeightRequest="{Binding CardPosterHeight, Source={x:Reference Root}}"
-                    StrokeThickness="0"
-                    Background="Transparent">
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="8"/>
-                    </Border.StrokeShape>
-
-                    <Grid>
-                        <!-- Poster Image -->
-                        <Image
-                            Source="{Binding PosterImage, Source={x:Reference Root}}"
-                            Aspect="AspectFill"
-                            HorizontalOptions="Fill"
-                            VerticalOptions="Fill"/>
-                    </Grid>
-            </Border>
+            <controls:PosterView
+                PosterUrl="{Binding PosterUrl, Source={x:Reference Root}}"
+                PosterHeight="{Binding CardPosterHeight, Source={x:Reference Root}}"
+                PosterCornerRadius="8"/>
 
             <!-- Meta Info -->
-            <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
-                <!-- Type -->
-                <Label  Text="{Binding Type}"
-                        TextColor="{Binding AccentColor}"
-                        FontSize="{Binding CardMetaFontSize, Source={x:Reference Root}}"/>
+            <Grid HorizontalOptions="Center">
+                <HorizontalStackLayout Spacing="6">
+                    <!-- Type -->
+                    <Label  Text="{Binding Type}"
+                            TextColor="{Binding AccentColor}"
+                            FontSize="{Binding CardMetaFontSize, Source={x:Reference Root}}"/>
 
-                <Label Text="•" FontSize="{Binding MetaFontSize}"/>
+                    <!-- Year -->
+                    <Label  Text="{Binding Year}"
+                            Style="{StaticResource BodyTextStyle}"
+                            FontSize="{Binding CardMetaFontSize, Source={x:Reference Root}}"/>
 
-                <!-- Year -->
-                <Label  Text="{Binding Year}"
-                        Style="{StaticResource BodyTextStyle}"
-                        FontSize="{Binding CardMetaFontSize, Source={x:Reference Root}}"/>
-
-                <Label Text="•" FontSize="{Binding MetaFontSize}"/>
-
-                <!-- Rating -->
-                <Label  Text="{Binding RatingText}"
-                        Style="{StaticResource BodyTextStyle}"
-                        FontSize="{Binding CardMetaFontSize, Source={x:Reference Root}}"/>
-            </HorizontalStackLayout>
+                    <!-- Rating -->
+                    <Label  Text="{Binding RatingText}"
+                            Style="{StaticResource BodyTextStyle}"
+                            FontSize="{Binding CardMetaFontSize, Source={x:Reference Root}}"/>
+                </HorizontalStackLayout>
+            </Grid>
 
             <Grid ColumnDefinitions="*,Auto">
             <!-- Progress -->

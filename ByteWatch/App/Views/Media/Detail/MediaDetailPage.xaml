@@ -1,0 +1,29 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:controls="clr-namespace:ByteWatch.App.Controls"
+            xmlns:sections="clr-namespace:ByteWatch.App.Views.Media.Detail.Sections"
+            x:Class="ByteWatch.App.Views.Media.Detail.MediaDetailPage"
+            BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Spacing="20"
+            Padding="20">
+
+            <!-- Header -->
+            <sections:MediaHeaderSection
+                Title="{Binding MediaTitle}"
+                PosterUrl="{Binding PosterUrl}"
+                Description="{Binding Description}"/>
+
+            <!-- User Progress -->
+
+            <!-- Information -->
+
+            <!-- Cast -->
+
+            <!-- Friends -->
+            
+        </VerticalStackLayout>
+    </ScrollView>  
+</ContentPage>

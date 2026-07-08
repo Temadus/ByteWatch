@@ -1,0 +1,35 @@
+<ContentView
+    x:Name="Root"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:ByteWatch.App.Controls"
+    x:Class="ByteWatch.App.Views.Media.Detail.Sections.MediaHeaderSection">
+
+    <Grid
+        ColumnDefinitions="Auto,*"
+        ColumnSpacing="20">
+    
+        <controls:PosterView
+            Grid.Column="0"
+            PosterUrl="{Binding PosterUrl, Source={x:Reference Root}}"
+            PosterHeight="300"
+            PosterCornerRadius="12"/>
+
+        <VerticalStackLayout
+            Grid.Column="1"
+            Spacing="10">
+            
+            <Label
+                Text="{Binding Title, Source={x:Reference Root}}"
+                Style="{StaticResource PageTitleStyle}"/>
+
+            <Label
+                Text="{Binding Description, Source={x:Reference Root}}"
+                Style="{StaticResource BodyTextStyle}"
+                LineBreakMode="WordWrap"/>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentView>

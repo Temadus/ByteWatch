@@ -15,12 +15,15 @@ public class MediaService
         _dataSource = dataSource;
     }
 
-    public List<MediaItem> GetAll()
+    public Task<List<MediaItem>> GetAllAsync()
     {
         EnsureInitialized();
-        return _mediaItems
-            .OrderBy(x => x.Title)
-            .ToList();
+
+        return Task.FromResult(
+            _mediaItems
+                .OrderBy(x => x.Title)
+                .ToList()
+        );
     }
 
     public List<MediaItem> GetFiltered(MediaFilter filter)
@@ -66,10 +69,25 @@ public class MediaService
 
     public async Task InitializeAsync()
     {
-        _mediaItems = _dataSource.GetAllMedia();
-        _isInitialized = true;
+        var mediaData = await _dataSource.GetAllMediaAsync();
 
-        await Task.CompletedTask;
+        _mediaItems = mediaData
+            .Select(media => new MediaItem
+            {
+                Id = media.Id,
+                Title = media.Title,
+                Type = media.Type,
+                Year = media.Year ?? "",
+                Subtitle = media.Subtitle,
+                RatingText = media.RatingText,
+                Progress = media.Progress,
+                ProgressText = media.ProgressText,
+                AccentColor = media.AccentColor,
+                PosterUrl = media.PosterUrl
+            })
+            .ToList();
+        
+        _isInitialized  = true;
     }
 
     private void EnsureInitialized()

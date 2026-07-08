@@ -21,7 +21,7 @@ public class MovieViewModel
         _mediaService = mediaService;
         var items = _mediaService.GetFiltered(new MediaFilter
         {
-            Type = MediaItem.MediaType.Movie
+            Type = MediaData.MediaType.Movie
         });
 
         _nav = nav;
@@ -32,14 +32,14 @@ public class MovieViewModel
         {
             var filter = new MediaFilter
             {
-                Type = MediaItem.MediaType.Movie
+                Type = MediaData.MediaType.Movie
             };
 
             await _nav.GoToMediaOverviewAsync(filter);
         });
     }
 
-    private void OnSeeAllClicked(MediaItem.MediaType type)
+    private void OnSeeAllClicked(MediaData.MediaType type)
     {
         // Navigation later
         Console.WriteLine($"SEe All clicked: {type}");

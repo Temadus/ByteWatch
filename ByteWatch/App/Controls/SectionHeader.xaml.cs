@@ -60,14 +60,14 @@ public partial class SectionHeader : ContentView
     public static readonly BindableProperty CategoryProperty =
         BindableProperty.Create(
             nameof(Category),
-            typeof(MediaItem.MediaType),
+            typeof(MediaData.MediaType),
             typeof(SectionHeader),
-            MediaItem.MediaType.Movie
+            MediaData.MediaType.Movie
         );
 
-    public MediaItem.MediaType Category
+    public MediaData.MediaType Category
     {
-        get => (MediaItem.MediaType)GetValue(CategoryProperty);
+        get => (MediaData.MediaType)GetValue(CategoryProperty);
         set => SetValue(CategoryProperty, value);
     }    
     

@@ -1,0 +1,23 @@
+<ContentView    x:Name="Root"
+                xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                x:Class="ByteWatch.App.Controls.PosterView">
+
+        <Border HeightRequest="{Binding PosterHeight, Source={x:Reference Root}}"
+                StrokeThickness="0"
+                Background="Transparent">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="{Binding PosterCornerRadius, Source={x:Reference Root}}"/>
+                </Border.StrokeShape>
+
+                <Grid>
+                    <!-- Poster Image -->
+                    <Image
+                        Source="{Binding CurrentImage, Source={x:Reference Root}}"
+                        Aspect="AspectFill"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"/>
+                </Grid>
+            </Border>
+</ContentView>

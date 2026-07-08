@@ -39,8 +39,6 @@ public static class MauiProgram
 		builder.Services.AddSingleton<StartupService>();
 		builder.Services.AddSingleton<IInitializationTask, MediaInitializationTask>();
 		builder.Services.AddSingleton<IInitializationTask, DeviceInitializationTask>();
-
-		builder.Services.AddSingleton<PosterService>();
 		#endregion
 
 		#region ViewModel

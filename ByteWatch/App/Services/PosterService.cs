@@ -2,9 +2,9 @@ using Microsoft.Maui.Controls;
 
 namespace ByteWatch.App.Services;
 
-public class PosterService
+public static class PosterService
 {
-    public ImageSource? GetPoster(string? url)
+    public static ImageSource? GetPoster(string? url)
     {
         if (string.IsNullOrWhiteSpace(url))
             return ImageSource.FromFile("poster_placeholder.png");

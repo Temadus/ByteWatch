@@ -1,6 +1,5 @@
 using System.Windows.Input;
 using ByteWatch.App.Models;
-using ByteWatch.App.Services;
 using ByteWatch.App.Services.UI;
 
 namespace ByteWatch.App.Controls;
@@ -14,14 +13,6 @@ public partial class MediaCard : ContentView
             .Services
             .GetService<UISettings>()
         ?? throw new InvalidOperationException("UISettings not registered.");
-
-    private PosterService  PosterService =>
-        Application.Current?
-            .Handler?
-            .MauiContext?
-            .Services
-            .GetService<PosterService>()
-        ?? throw new InvalidOperationException("PosterService not registered");
 
     public MediaCard()
     {
@@ -44,16 +35,8 @@ public partial class MediaCard : ContentView
             nameof(PosterUrl),
             typeof(string),
             typeof(MediaCard),
-            null,
-            propertyChanged: OnPosterUrlChanged
+            null
         );
-
-    private static void OnPosterUrlChanged(BindableObject bindable, object oldValue, object newValue)
-    {
-        var card = (MediaCard)bindable;
-
-        card.OnPropertyChanged(nameof(PosterImage));
-    }
 
     public string? PosterUrl
     {
@@ -61,16 +44,13 @@ public partial class MediaCard : ContentView
         set => SetValue(PosterUrlProperty, value);
     }
 
-    public ImageSource? PosterImage =>
-        PosterService.GetPoster(PosterUrl);
-
     // Type
     public static readonly BindableProperty TypeProperty =
-        BindableProperty.Create(nameof(Type), typeof(MediaItem.MediaType), typeof(MediaCard));
+        BindableProperty.Create(nameof(Type), typeof(MediaData.MediaType), typeof(MediaCard));
     
-    public MediaItem.MediaType Type
+    public MediaData.MediaType Type
     {
-        get => (MediaItem.MediaType)GetValue(TypeProperty);
+        get => (MediaData.MediaType)GetValue(TypeProperty);
         set => SetValue(TypeProperty,value);
     }
 

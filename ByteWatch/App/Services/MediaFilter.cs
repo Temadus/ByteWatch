@@ -4,7 +4,7 @@ namespace ByteWatch.App.Services;
 
 public class MediaFilter
 {
-    public MediaItem.MediaType? Type { get; set; }
+    public MediaData.MediaType? Type { get; set; }
     // currently stored as string
     public double? MinRating { get; set; }
     public string? SearchText { get; set; }
