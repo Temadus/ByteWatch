@@ -12,7 +12,7 @@
         <controls:PosterView
             Grid.Column="0"
             PosterUrl="{Binding PosterUrl, Source={x:Reference Root}}"
-            PosterHeight="300"
+            PosterHeight="{Binding PosterHeight, Source={x:Reference Root}}"
             PosterCornerRadius="12"/>
 
         <VerticalStackLayout
@@ -31,5 +31,4 @@
         </VerticalStackLayout>
 
     </Grid>
-
 </ContentView>

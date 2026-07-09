@@ -4,7 +4,6 @@ using ByteWatch.App.Services.Initialization;
 using ByteWatch.App.Services.Navigation;
 using ByteWatch.App.Services.UI;
 using ByteWatch.App.ViewModels;
-using ByteWatch.App.Views;
 using Microsoft.Extensions.Logging;
 
 namespace ByteWatch.App;
@@ -45,7 +44,7 @@ public static class MauiProgram
 
 		#region ViewModel
 		builder.Services.AddSingleton<MovieViewModel>();
-		builder.Services.AddSingleton<MediaDetailViewModel>();
+		builder.Services.AddTransient<MediaDetailViewModel>();
 		#endregion
 
 		#region Views

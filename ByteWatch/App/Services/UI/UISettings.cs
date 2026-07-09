@@ -14,6 +14,8 @@ public class UISettings
     public double MediaCardMetaFontSize { get; set; }
     public double MediaCardSpacing { get; set; }
 
+    public double DetailPosterHeight { get; set; }
+
     public void ConfigureForDevice()
     {
         if (DeviceInfo.Idiom == DeviceIdiom.Phone)
@@ -22,6 +24,8 @@ public class UISettings
             MediaCardTitleFontSize = 10;
             MediaCardMetaFontSize = 8;
             MediaCardSpacing = 5;
+
+            DetailPosterHeight=200;
         }
         else if (DeviceInfo.Idiom == DeviceIdiom.Tablet)
         {
@@ -29,6 +33,8 @@ public class UISettings
             MediaCardTitleFontSize = 14;
             MediaCardMetaFontSize = 10;
             MediaCardSpacing = 10;
+
+            DetailPosterHeight=200;
         }
         else
         {
@@ -36,6 +42,8 @@ public class UISettings
             MediaCardTitleFontSize = 14;
             MediaCardMetaFontSize = 10;
             MediaCardSpacing = 12;
+
+            DetailPosterHeight=300;
         }
     }
 }

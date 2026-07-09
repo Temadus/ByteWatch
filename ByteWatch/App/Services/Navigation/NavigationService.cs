@@ -1,9 +1,6 @@
 using System.Text.Json;
-using ByteWatch.App.Views.Home;
-using ByteWatch.App.Views.Movies;
 using ByteWatch.App.Views.Media;
 using ByteWatch.App.Views.Media.Detail;
-using ByteWatch.App.Services;
 
 namespace ByteWatch.App.Services.Navigation;
 
