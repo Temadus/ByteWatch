@@ -10,7 +10,18 @@ public class ApiMediaDataSource : IMediaDataSource
 {
     private readonly HttpClient _httpClient;
 
-    private const string ApiUrl = "http://localhost:5214/api/media";
+    private string ApiUrl
+    {
+        get
+        {
+            if (DeviceInfo.Platform == DevicePlatform.Android)
+            {
+                return "http://10.0.2.2:5214/api/media";
+            }
+
+            return "http://localhost:5214/api/media";
+        }
+    }
 
     public ApiMediaDataSource(HttpClient httpClient)
     {
@@ -20,8 +31,6 @@ public class ApiMediaDataSource : IMediaDataSource
 
     public async Task<List<MediaDto>> GetAllMediaAsync()
     {
-        Console.WriteLine("API Request started");
-
         var options = new JsonSerializerOptions
         {
             PropertyNameCaseInsensitive = true,
@@ -33,17 +42,9 @@ public class ApiMediaDataSource : IMediaDataSource
 
         var mediaDtos = await _httpClient
             .GetFromJsonAsync<List<MediaDto>>(ApiUrl, options);
-        
-        Console.WriteLine(
-            $"API Answer arrived: {mediaDtos?.Count ?? 0} Media");
 
         if (mediaDtos == null)
             return new List<MediaDto>();
-    
-        foreach(var media in mediaDtos)
-        {
-            System.Diagnostics.Debug.WriteLine($"{media.Id} | {media.Title} | {media.PosterUrl}");
-        }
 
         return mediaDtos;
     }
