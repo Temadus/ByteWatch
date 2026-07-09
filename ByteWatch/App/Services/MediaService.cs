@@ -74,6 +74,14 @@ public class MediaService
     {
         var mediaData = await _dataSource.GetAllMediaAsync();
 
+        await File.WriteAllTextAsync(
+            "C:\\Temp\\media.txt",
+            System.Text.Json.JsonSerializer.Serialize(mediaData,
+                new System.Text.Json.JsonSerializerOptions
+                {
+                    WriteIndented = true
+                }));
+
         _mediaItems = mediaData
             .Select(media => new MediaItem
             {
@@ -85,7 +93,6 @@ public class MediaService
                 RatingText = media.RatingText,
                 Progress = media.Progress,
                 ProgressText = media.ProgressText,
-                AccentColor = media.AccentColor,
                 PosterUrl = media.PosterUrl,
 
                 Command = new Command(async () =>

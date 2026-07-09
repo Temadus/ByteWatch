@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.App.Models;
 
@@ -6,7 +7,7 @@ public class MediaItem
 {
     public string Id { get; set; } = "";
     public string Title { get; set; } = "";
-    public MediaData.MediaType Type { get; set; }
+    public MediaType Type { get; set; }
     public string Year { get; set; } = "";
     public string Subtitle { get; set; } = "";
     public string RatingText { get; set; } = "";

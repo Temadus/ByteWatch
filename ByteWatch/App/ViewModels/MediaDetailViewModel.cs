@@ -1,7 +1,8 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using ByteWatch.App.Data;
-using ByteWatch.App.Models;
+using ByteWatch.Shared.DTOs;
+using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.App.ViewModels;
 
@@ -14,7 +15,7 @@ public class MediaDetailViewModel : INotifyPropertyChanged
         _dataSource = dataSource;
     }
 
-    private MediaData? _media;
+    private MediaDto? _media;
 
     public string Title =>
         _media?.Title ?? "";
@@ -25,8 +26,8 @@ public class MediaDetailViewModel : INotifyPropertyChanged
     public string Description =>
         _media?.Description ?? "";
 
-    public MediaData.MediaType Type =>
-        _media?.Type ?? MediaData.MediaType.Movie;
+    public MediaType Type =>
+        _media?.Type ?? MediaType.Movie;
 
     public async Task LoadAsync(string id)
     {

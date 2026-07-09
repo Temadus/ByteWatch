@@ -1,9 +1,9 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using ByteWatch.App.Models;
-using ByteWatch.App.Data;
 using ByteWatch.App.Services;
 using ByteWatch.App.Services.Navigation;
+using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.App.ViewModels;
 
@@ -21,7 +21,7 @@ public class MovieViewModel
         _mediaService = mediaService;
         var items = _mediaService.GetFiltered(new MediaFilter
         {
-            Type = MediaData.MediaType.Movie
+            Type = MediaType.Movie
         });
 
         _nav = nav;
@@ -32,14 +32,14 @@ public class MovieViewModel
         {
             var filter = new MediaFilter
             {
-                Type = MediaData.MediaType.Movie
+                Type = MediaType.Movie
             };
 
             await _nav.GoToMediaOverviewAsync(filter);
         });
     }
 
-    private void OnSeeAllClicked(MediaData.MediaType type)
+    private void OnSeeAllClicked(MediaType type)
     {
         // Navigation later
         Console.WriteLine($"SEe All clicked: {type}");

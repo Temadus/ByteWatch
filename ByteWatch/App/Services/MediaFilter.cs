@@ -1,10 +1,10 @@
-using ByteWatch.App.Models;
+using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.App.Services;
 
 public class MediaFilter
 {
-    public MediaData.MediaType? Type { get; set; }
+    public MediaType? Type { get; set; }
     // currently stored as string
     public double? MinRating { get; set; }
     public string? SearchText { get; set; }

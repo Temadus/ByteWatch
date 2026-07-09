@@ -10,6 +10,7 @@ public partial class LoadingPage : ContentPage
     public LoadingPage(StartupService startupService, AppShell shell)
     {
         InitializeComponent();
+        Console.WriteLine("LoadingPage created");
         
         _startupService = startupService;
         _shell = shell;

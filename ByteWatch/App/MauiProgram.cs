@@ -27,7 +27,8 @@ public static class MauiProgram
 		builder.Services.AddSingleton<App>();
 
 		#region Data / Model
-		builder.Services.AddSingleton<IMediaDataSource, SampleMediaDataSource>();
+		builder.Services.AddHttpClient();
+		builder.Services.AddSingleton<IMediaDataSource, ApiMediaDataSource>();
 		builder.Services.AddSingleton<UISettings>();
 		#endregion 
 
@@ -48,7 +49,7 @@ public static class MauiProgram
 		#endregion
 
 		#region Views
-		builder.Services.AddTransient<Views.LoadingPage>();
+		builder.Services.AddSingleton<Views.LoadingPage>();
 		builder.Services.AddTransient<Views.Home.HomePage>();
 		builder.Services.AddTransient<Views.Movies.MoviesPage>();
 		#endregion

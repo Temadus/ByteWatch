@@ -1,6 +1,6 @@
 using System.Windows.Input;
-using ByteWatch.App.Models;
 using ByteWatch.App.Services.UI;
+using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.App.Controls;
 
@@ -46,11 +46,11 @@ public partial class MediaCard : ContentView
 
     // Type
     public static readonly BindableProperty TypeProperty =
-        BindableProperty.Create(nameof(Type), typeof(MediaData.MediaType), typeof(MediaCard));
+        BindableProperty.Create(nameof(Type), typeof(MediaType), typeof(MediaCard));
     
-    public MediaData.MediaType Type
+    public MediaType Type
     {
-        get => (MediaData.MediaType)GetValue(TypeProperty);
+        get => (MediaType)GetValue(TypeProperty);
         set => SetValue(TypeProperty,value);
     }
 

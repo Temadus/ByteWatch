@@ -1,10 +1,10 @@
-using ByteWatch.App.Models;
+using ByteWatch.Shared.DTOs;
 
 namespace ByteWatch.App.Data;
 
 public interface IMediaDataSource
 {
-    Task<List<MediaData>> GetAllMediaAsync();
+    Task<List<MediaDto>> GetAllMediaAsync();
 
-    Task<MediaData?> GetMediaDataByIdAsync(string id);
+    Task<MediaDto?> GetMediaDataByIdAsync(string id);
 }

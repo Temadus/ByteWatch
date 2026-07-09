@@ -1,5 +1,5 @@
 using System.Windows.Input;
-using ByteWatch.App.Models;
+using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.App.Controls;
 
@@ -60,14 +60,14 @@ public partial class SectionHeader : ContentView
     public static readonly BindableProperty CategoryProperty =
         BindableProperty.Create(
             nameof(Category),
-            typeof(MediaData.MediaType),
+            typeof(MediaType),
             typeof(SectionHeader),
-            MediaData.MediaType.Movie
+            MediaType.Movie
         );
 
-    public MediaData.MediaType Category
+    public MediaType Category
     {
-        get => (MediaData.MediaType)GetValue(CategoryProperty);
+        get => (MediaType)GetValue(CategoryProperty);
         set => SetValue(CategoryProperty, value);
     }    
     
