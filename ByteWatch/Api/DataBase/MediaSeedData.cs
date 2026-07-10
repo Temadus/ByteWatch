@@ -1,7 +1,7 @@
 using ByteWatch.Shared.DTOs;
 using ByteWatch.Shared.Enums;
 
-namespace ByteWatch.Api.DataBase;
+namespace ByteWatch.Api.Database;
 
 public static class MediaSeedData
 {

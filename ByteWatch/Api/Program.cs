@@ -1,10 +1,17 @@
 using System.Text.Json.Serialization;
 using ByteWatch.Api.Interfaces;
 using ByteWatch.Api.Service;
+using ByteWatch.Api.Database;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSingleton<IMediaService, MediaService>();
+builder.Services.AddDbContext<ByteWatchDbContext>(options =>
+{
+    options.UseSqlite("Data Source=ByteWatch.db");
+});
+
+builder.Services.AddScoped<IMediaService, MediaService>();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -19,6 +26,13 @@ builder.Services.AddControllers()
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider
+        .GetRequiredService<ByteWatchDbContext>();
+    
+    DbInitializer.Initialize(db);
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

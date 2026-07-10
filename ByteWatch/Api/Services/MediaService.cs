@@ -1,27 +1,58 @@
-using ByteWatch.Api.DataBase;
+using ByteWatch.Api.Database;
 using ByteWatch.Api.Interfaces;
 using ByteWatch.Shared.DTOs;
+using Microsoft.EntityFrameworkCore;
 
 namespace ByteWatch.Api.Service;
 
 public class MediaService : IMediaService
 {
-    private readonly List<MediaDto> _media;
+    private readonly ByteWatchDbContext _context;
 
-    public MediaService()
+    public MediaService(ByteWatchDbContext context)
     {
-        _media = MediaSeedData.GetMedia();
+        _context = context;
     }
 
     public List<MediaDto> GetAll()
     {
-        return _media;
+        return _context.Media
+            .Select(media => new MediaDto
+            {
+                Id = media.Id,
+                Title = media.Title,
+                Subtitle = media.Subtitle,
+                Type = media.Type,
+                Year = media.Year,
+                PosterUrl = media.PosterUrl,
+                RatingText = media.RatingText,
+                Progress = media.Progress,
+                ProgressText = media.ProgressText,
+                Description = media.Description
+            })
+            .ToList();
     }
 
     public MediaDto? GetById(string id)
     {
-        return MediaSeedData
-            .GetMedia()
+        var media = _context.Media
             .FirstOrDefault(x => x.Id == id);
+
+        if (media == null)
+            return null;
+        
+        return new MediaDto
+        {
+            Id = media.Id,
+            Title = media.Title,
+            Subtitle = media.Subtitle,
+            Type = media.Type,
+            Year = media.Year,
+            PosterUrl = media.PosterUrl,
+            RatingText = media.RatingText,
+            Progress = media.Progress,
+            ProgressText = media.ProgressText,
+            Description = media.Description
+        };
     }
 }
