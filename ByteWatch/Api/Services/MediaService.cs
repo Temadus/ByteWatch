@@ -17,4 +17,11 @@ public class MediaService : IMediaService
     {
         return _media;
     }
+
+    public MediaDto? GetById(string id)
+    {
+        return MediaSeedData
+            .GetMedia()
+            .FirstOrDefault(x => x.Id == id);
+    }
 }

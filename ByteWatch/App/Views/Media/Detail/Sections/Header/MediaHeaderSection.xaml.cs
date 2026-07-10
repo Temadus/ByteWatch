@@ -4,20 +4,24 @@ namespace ByteWatch.App.Views.Media.Detail.Sections;
 
 public partial class MediaHeaderSection : ContentView
 {
+    // UI Setting dependency injection
+    private UISettings? _settings;
 
-    private UISettings Settings =>
-        Application.Current?
-            .Handler?
-            .MauiContext?
+    protected override void OnHandlerChanged()
+    {
+        base.OnHandlerChanged();
+
+        _settings = Handler?.MauiContext?
             .Services
-            .GetService<UISettings>()
-        ?? throw new InvalidOperationException("UISettings not registered.");
+            .GetService<UISettings>();
+    }
 
     public MediaHeaderSection()
     {
         InitializeComponent();
     }
 
+    // Property defining
     public static readonly BindableProperty TitleProperty =
         BindableProperty.Create(
             nameof(Title),
@@ -62,7 +66,7 @@ public partial class MediaHeaderSection : ContentView
 
             return value > 0
                 ? value
-                : Settings.DetailPosterHeight;
+                : _settings?.DetailPosterHeight;
         }
         set => SetValue(PosterHeightProperty, value);
     }

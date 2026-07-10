@@ -10,6 +10,7 @@ public class ApiMediaDataSource : IMediaDataSource
 {
     private readonly HttpClient _httpClient;
 
+    // API URL device dependet
     private string ApiUrl
     {
         get
@@ -23,34 +24,46 @@ public class ApiMediaDataSource : IMediaDataSource
         }
     }
 
+    // local jsonserializeriptions variable
+    private readonly JsonSerializerOptions _jsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        Converters =
+        {
+            new JsonStringEnumConverter()
+        }
+    };
+
+    // Dependency injection off HttoClient
     public ApiMediaDataSource(HttpClient httpClient)
     {
         _httpClient = httpClient;
         _httpClient.Timeout = TimeSpan.FromSeconds(5);
     }
 
+    // Using API controllers for data
     public async Task<List<MediaDto>> GetAllMediaAsync()
     {
-        var options = new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true,
-            Converters =
-            {
-                new JsonStringEnumConverter()
-            }
-        };
-
         var mediaDtos = await _httpClient
-            .GetFromJsonAsync<List<MediaDto>>(ApiUrl, options);
+            .GetFromJsonAsync<List<MediaDto>>(ApiUrl, _jsonOptions);
 
         if (mediaDtos == null)
             return new List<MediaDto>();
 
         return mediaDtos;
     }
-
-    public Task<MediaDto?> GetMediaDataByIdAsync(string id)
+    public async Task<MediaDto?> GetMediaDataByIdAsync(string id)
     {
-        throw new NotImplementedException();
+        try
+        {
+            return await _httpClient.GetFromJsonAsync<MediaDto>(
+                $"{ApiUrl}/{id}",
+                _jsonOptions
+            );
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
     }
 }

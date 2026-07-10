@@ -33,6 +33,11 @@ public class MediaDetailViewModel : INotifyPropertyChanged
     {
         _media = await _dataSource.GetMediaDataByIdAsync(id);
 
+        if (_media == null)
+        {
+            throw new Exception($"Media with id {id} not found");
+        }
+
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(PosterUrl));
         OnPropertyChanged(nameof(Description));

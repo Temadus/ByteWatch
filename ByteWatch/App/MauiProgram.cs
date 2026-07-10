@@ -4,6 +4,7 @@ using ByteWatch.App.Services.Initialization;
 using ByteWatch.App.Services.Navigation;
 using ByteWatch.App.Services.UI;
 using ByteWatch.App.ViewModels;
+using ByteWatch.App.Views.Media.Detail.Sections;
 using Microsoft.Extensions.Logging;
 
 namespace ByteWatch.App;
@@ -51,6 +52,10 @@ public static class MauiProgram
 		builder.Services.AddSingleton<Views.LoadingPage>();
 		builder.Services.AddTransient<Views.Home.HomePage>();
 		builder.Services.AddTransient<Views.Movies.MoviesPage>();
+		#endregion
+
+		#region Sections
+		builder.Services.AddTransient<MediaHeaderSection>();
 		#endregion
 
 #if DEBUG

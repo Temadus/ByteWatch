@@ -15,6 +15,7 @@ builder.Services.AddControllers()
             new System.Text.Json.Serialization.JsonStringEnumConverter()
         );
     });
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
