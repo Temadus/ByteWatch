@@ -37,4 +37,34 @@ public class AuthController : ControllerBase
             message = "User created"
         });
     }
+    [HttpPost("login")]
+    public async Task<IActionResult> Login(LoginDto dto)
+    {
+        var user = await _userManager.FindByEmailAsync(dto.Email);
+
+        if (user == null)
+        {
+            return Unauthorized(new
+            {
+                message = "invalid email or password"
+            });
+        }
+
+        var passwordValid = await _userManager.CheckPasswordAsync(user, dto.Password);
+
+        if (!passwordValid)
+        {
+            return Unauthorized(new
+            {
+                message = "Invalid email or password"
+            });
+        }
+
+        return Ok(new
+        {
+            message = "Login successful",
+            userId = user.Id,
+            userName = user.UserName
+        });
+    }
 }
