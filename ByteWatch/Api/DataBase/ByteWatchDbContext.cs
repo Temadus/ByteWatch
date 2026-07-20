@@ -2,11 +2,13 @@ using ByteWatch.Api.Entities;
 using ByteWatch.Api.Entities.Movie;
 using ByteWatch.Api.Entities.Series;
 using ByteWatch.Api.Entities.Book;
+using ByteWatch.Api.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace ByteWatch.Api.Database;
 
-public class ByteWatchDbContext : DbContext
+public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
 {
     public ByteWatchDbContext(
         DbContextOptions<ByteWatchDbContext> options)
@@ -15,6 +17,7 @@ public class ByteWatchDbContext : DbContext
         
     }
 
+    #region Media
     public DbSet<MediaEntity> Media =>
         Set<MediaEntity>();
 
@@ -35,9 +38,14 @@ public class ByteWatchDbContext : DbContext
 
     public DbSet<ChapterEntity> Chapters =>
         Set<ChapterEntity>();
+    #endregion
+    public DbSet<UserMediaEntity> UserMedia =>
+        Set<UserMediaEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+        
         #region Movie
         modelBuilder.Entity<MovieDetailsEntity>()
             .HasKey(x => x.Id);
@@ -86,7 +94,18 @@ public class ByteWatchDbContext : DbContext
             .HasForeignKey(x => x.BookMediaId)
             .OnDelete(DeleteBehavior.Cascade);
         #endregion
+        #region UserMedia
+        modelBuilder.Entity<UserMediaEntity>()
+            .HasOne(x => x.User)
+            .WithMany(x => x.UserMedias)
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
 
-        base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<UserMediaEntity>()
+            .HasOne(x => x.Media)
+            .WithMany()
+            .HasForeignKey(x => x.MediaId)
+            .OnDelete(DeleteBehavior.Cascade);
+        #endregion
     }
 }

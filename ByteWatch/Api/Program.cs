@@ -2,8 +2,9 @@ using System.Text.Json.Serialization;
 using ByteWatch.Api.Interfaces;
 using ByteWatch.Api.Service;
 using ByteWatch.Api.Database;
-using Microsoft.EntityFrameworkCore;
 using ByteWatch.Api.Repositories;
+using ByteWatch.Api.Identity;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +13,9 @@ builder.Services.AddDbContext<ByteWatchDbContext>(options =>
     options.UseSqlite("Data Source=ByteWatch.db");
 });
 
+builder.Services
+    .AddIdentityCore<ApplicationUser>()
+    .AddEntityFrameworkStores<ByteWatchDbContext>();
 builder.Services.AddScoped<IMediaRepository, MediaRepository>();
 builder.Services.AddScoped<IMediaService, MediaService>();
 
