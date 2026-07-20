@@ -1,187 +1,308 @@
 using ByteWatch.Shared.DTOs;
+using ByteWatch.Shared.DTOs.Movie;
+using ByteWatch.Shared.DTOs.Series;
+using ByteWatch.Shared.DTOs.Book;
 using ByteWatch.Shared.Enums;
 
-namespace ByteWatch.Api.Database;
+namespace ByteWatch.Api.DataBase;
 
 public static class MediaSeedData
 {
-    public static List<MediaDto> GetMedia()
+    public static List<CreateMediaDto> GetMedia()
     {
         return new()
         {
-            new MediaDto
+            // =========================
+            // MOVIES
+            // =========================
+
+            new CreateMediaDto
             {
-                Id = "1",
                 Title = "Interstellar",
+                Description = "A team of explorers travels through a wormhole near Saturn in search of a new home for humanity.",
                 Type = MediaType.Movie,
                 Year = "2014",
-                Subtitle = "Christopher Nolan",
-                Description =
-                    "A team of explorers travels through a wormhole near Saturn in search of a new home for humanity.",
-                Progress = 0.65,
-                ProgressText = "65%",
-                RatingText = "★ 8.8",
-                PosterUrl = "https://thfvnext.bing.com/th/id/R.ba26a3fc831a0bb87736889e02172657?rik=uXyAdlOkXmrwnw&pid=ImgRaw&r=0"
+                PosterUrl = "https://example.com/interstellar.jpg",
+                OverallRating = 8.8,
+                Creator = "Christopher Nolan",
+                Tags = "Sci-Fi, Space",
+
+                MovieDetails = new MovieDetailsDto
+                {
+                    Hours = 2,
+                    Minutes = 49,
+                    Seconds = 0
+                }
             },
 
-            new MediaDto
+            new CreateMediaDto
             {
-                Id = "2",
+                Title = "Inception",
+                Description = "A thief enters dreams to steal secrets.",
+                Type = MediaType.Movie,
+                Year = "2010",
+                PosterUrl = "https://example.com/inception.jpg",
+                OverallRating = 8.8,
+                Creator = "Christopher Nolan",
+                Tags = "Sci-Fi, Thriller",
+
+                MovieDetails = new MovieDetailsDto
+                {
+                    Hours = 2,
+                    Minutes = 28,
+                    Seconds = 35
+                }
+            },
+
+            new CreateMediaDto
+            {
+                Title = "Your Name",
+                Description = "Two teenagers mysteriously swap bodies.",
+                Type = MediaType.Movie,
+                SubType = MediaSubType.Manga,
+                Year = "2016",
+                PosterUrl = "https://example.com/yourname.jpg",
+                OverallRating = 8.4,
+                Creator = "Makoto Shinkai",
+                Tags = "Anime, Romance",
+
+                MovieDetails = new MovieDetailsDto
+                {
+                    Hours = 1,
+                    Minutes = 46
+                }
+            },
+
+
+            // =========================
+            // SERIES
+            // =========================
+
+            new CreateMediaDto
+            {
                 Title = "Dark",
+                Description = "A german time travel mystery series.",
                 Type = MediaType.Series,
                 Year = "2017",
-                Subtitle = "Netflix",
-                Description =
-                    "",
-                Progress = 0.30,
-                ProgressText = "30%",
-                RatingText = "★ 9.0",
-                PosterUrl = "https://tse3.mm.bing.net/th/id/OIP.GS0qYyo66L9WQZJEHjP19wHaK_?cb=thfvnextfalcon4&rs=1&pid=ImgDetMain&o=7&rm=3"
+                OverallRating = 9,
+                Creator = "Netflix",
+                Tags = "Mystery, Time Travel",
+
+                SeriesDetails = new SeriesDetailDto
+                {
+                    Seasons =
+                    [
+                        new SeasonDto
+                        {
+                            SeasonNumber = 1,
+                            Episodes =
+                            [
+                                new EpisodeDto
+                                {
+                                    EpisodeNumber = 1,
+                                    Minutes = 52,
+                                    Seconds = 10
+                                },
+                                new EpisodeDto
+                                {
+                                    EpisodeNumber = 2,
+                                    Minutes = 54,
+                                    Seconds = 20
+                                }
+                            ]
+                        },
+
+                        new SeasonDto
+                        {
+                            SeasonNumber = 2,
+                            Episodes =
+                            [
+                                new EpisodeDto
+                                {
+                                    EpisodeNumber = 1,
+                                    Minutes = 55
+                                },
+                                new EpisodeDto
+                                {
+                                    EpisodeNumber = 2,
+                                    Minutes = 60
+                                }
+                            ]
+                        }
+                    ]
+                }
             },
 
-            new MediaDto
+
+            new CreateMediaDto
             {
-                Id = "3",
                 Title = "Breaking Bad",
+                Description = "A chemistry teacher becomes a drug producer.",
                 Type = MediaType.Series,
                 Year = "2008",
-                Subtitle = "AMC",
-                Description =
-                    "A mysterious story about time, family and the consequences of human decisions.",
-                Progress = 1.00,
-                ProgressText = "100%",
-                RatingText = "★ 9.5",
-                PosterUrl = "https://www.bing.com/images/search?view=detailV2&ccid=%2fX%2bw7Hk7&id=ED844187D392F5543C1A0D23D01703BC78271E78&thid=OIP._X-w7Hk78FcVhM2zV96RLgHaId&mediaurl=https%3a%2f%2fi.redd.it%2f4j02vdbcupha1.jpg&cdnurl=https%3a%2f%2fthfvnext.bing.com%2fth%2fid%2fR.fd7fb0ec793bf0571584cdb357de912e%3frik%3deB4neLwDF9AjDQ%26pid%3dImgRaw%26r%3d0&exph=2400&expw=2100&q=Breaking+Bad+Poster&FORM=IRPRST&ck=917B337A614DBD43645E2804F9B0F352&selectedIndex=3&itb=0&ajaxhist=0&ajaxserp=0"
+                OverallRating = 9.5,
+                Creator = "AMC",
+                Tags = "Crime, Drama",
+
+                SeriesDetails = new SeriesDetailDto
+                {
+                    Seasons =
+                    [
+                        new SeasonDto
+                        {
+                            SeasonNumber = 1,
+                            Episodes =
+                            [
+                                new EpisodeDto
+                                {
+                                    EpisodeNumber = 1
+                                },
+                                new EpisodeDto
+                                {
+                                    EpisodeNumber = 2
+                                },
+                                new EpisodeDto
+                                {
+                                    EpisodeNumber = 3
+                                }
+                            ]
+                        }
+                    ]
+                }
             },
 
-            new MediaDto
+
+            new CreateMediaDto
             {
-                Id = "4",
-                Title = "The Dark Knight",
-                Type = MediaType.Movie,
+                Title = "Attack on Titan",
+                Description = "Humans fight against giant creatures.",
+                Type = MediaType.Series,
+                SubType = MediaSubType.Manga,
+                Year = "2013",
+                OverallRating = 9.1,
+                Creator = "Hajime Isayama",
+                Tags = "Anime, Action",
+
+                SeriesDetails = new SeriesDetailDto
+                {
+                    Seasons =
+                    [
+                        new SeasonDto
+                        {
+                            SeasonNumber = 1,
+                            Episodes =
+                            [
+                                new EpisodeDto
+                                {
+                                    EpisodeNumber = 1,
+                                    Minutes = 24
+                                },
+                                new EpisodeDto
+                                {
+                                    EpisodeNumber = 2,
+                                    Minutes = 24
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+
+
+            // =========================
+            // BOOKS
+            // =========================
+
+            new CreateMediaDto
+            {
+                Title = "Clean Code",
+                Description = "A book about software craftsmanship.",
+                Type = MediaType.Book,
                 Year = "2008",
-                Subtitle = "Christopher Nolan",
-                Description =
-                    "A mysterious story about time, family and the consequences of human decisions.",
-                Progress = 0.90,
-                ProgressText = "90%",
-                RatingText = "★ 9.0",
-                PosterUrl = "https://wallpapercave.com/wp/PQzCndX.jpg"
+                OverallRating = 8.5,
+                Creator = "Robert C. Martin",
+                Tags = "Programming",
+
+                BookDetails = new BookDetailsDto
+                {
+                    Chapters =
+                    [
+                        new ChapterDto
+                        {
+                            ChapterNumber = 1,
+                            Pages = 20
+                        },
+                        new ChapterDto
+                        {
+                            ChapterNumber = 2,
+                            Pages = 25
+                        }
+                    ]
+                }
             },
 
-            new MediaDto
+
+            new CreateMediaDto
             {
-                Id = "5",
-                Title = "Inception",
-                Type = MediaType.Movie,
-                Year = "2010",
-                Subtitle = "Christopher Nolan",
-                Description =
-                    "A mysterious story about time, family and the consequences of human decisions.",
-                Progress = 0.15,
-                ProgressText = "15%",
-                RatingText = "★ 8.8",
-                PosterUrl = "https://2.bp.blogspot.com/-xFYEth1IzNg/T7aRDDExXfI/AAAAAAAABxs/UUKfDL0Tgw0/s1600/inception-poster.jpg"
+                Title = "One Piece Volume 1",
+                Description = "The beginning of Luffy's adventure.",
+                Type = MediaType.Book,
+                SubType = MediaSubType.Comic,
+                Year = "1997",
+                OverallRating = 9,
+                Creator = "Eiichiro Oda",
+                Tags = "Manga, Adventure",
+
+                BookDetails = new BookDetailsDto
+                {
+                    Chapters =
+                    [
+                        new ChapterDto
+                        {
+                            ChapterNumber = 1,
+                            Pages = 17
+                        },
+                        new ChapterDto
+                        {
+                            ChapterNumber = 2,
+                            Pages = 19
+                        }
+                    ]
+                }
             },
 
-            new MediaDto
-            {
-                Id = "6",
-                Title = "Arcane",
-                Type = MediaType.Series,
-                Year = "2021",
-                Subtitle = "Netflix",
-                Description =
-                    "A mysterious story about time, family and the consequences of human decisions.",
-                Progress = 0.55,
-                ProgressText = "55%",
-                RatingText = "★ 9.0",
-                PosterUrl = "https://m.media-amazon.com/images/M/MV5BOWJhYjdjNWEtMWFmNC00ZjNkLThlZGEtN2NkM2U3NTVmMjZkXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
-            },
 
-            new MediaDto
+            new CreateMediaDto
             {
-                Id = "7",
-                Title = "The Witcher",
-                Type = MediaType.Series,
-                Year = "2019",
-                Subtitle = "Netflix",
-                Description =
-                    "A mysterious story about time, family and the consequences of human decisions.",
-                Progress = 0.10,
-                ProgressText = "10%",
-                RatingText = "★ 8.1",
-                PosterUrl = "https://m.media-amazon.com/images/M/MV5BMTQ5MDU5MTktMDZkMy00NDU1LWIxM2UtODg5OGFiNmRhNDBjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
-            },
+                Title = "Harry Potter and the Philosopher's Stone",
+                Description = "A young wizard discovers his magical heritage.",
+                Type = MediaType.Book,
+                Year = "1997",
+                OverallRating = 8.7,
+                Creator = "J.K. Rowling",
+                Tags = "Fantasy",
 
-            new MediaDto
-            {
-                Id = "8",
-                Title = "Oppenheimer",
-                Type = MediaType.Movie,
-                Year = "2023",
-                Subtitle = "Christopher Nolan",
-                Description =
-                    "A mysterious story about time, family and the consequences of human decisions.",
-                Progress = 0.00,
-                ProgressText = "0%",
-                RatingText = "★ 8.5"
-            },
-
-            new MediaDto
-            {
-                Id = "9",
-                Title = "Dune",
-                Type = MediaType.Movie,
-                Year = "2021",
-                Subtitle = "Denis Villeneuve",
-                Description =
-                    "A mysterious story about time, family and the consequences of human decisions.",
-                Progress = 0.45,
-                ProgressText = "45%",
-                RatingText = "★ 8.3"
-            },
-
-            new MediaDto
-            {
-                Id = "10",
-                Title = "Stranger Things",
-                Type = MediaType.Series,
-                Year = "2016",
-                Subtitle = "Netflix",
-                Description =
-                    "A mysterious story about time, family and the consequences of human decisions.",
-                Progress = 0.80,
-                ProgressText = "80%",
-                RatingText = "★ 8.7"
-            },
-
-            new MediaDto
-            {
-                Id = "11",
-                Title = "The Lord of the Rings",
-                Type = MediaType.Movie,
-                Year = "2001",
-                Subtitle = "Peter Jackson",
-                Description =
-                    "A mysterious story about time, family and the consequences of human decisions.",
-                Progress = 1.00,
-                ProgressText = "100%",
-                RatingText = "★ 8.9"
-            },
-
-            new MediaDto
-            {
-                Id = "12",
-                Title = "Sherlock",
-                Type = MediaType.Series,
-                Year = "2010",
-                Subtitle = "BBC",
-                Description =
-                    "A mysterious story about time, family and the consequences of human decisions.",
-                Progress = 0.25,
-                ProgressText = "25%",
-                RatingText = "★ 9.1"
+                BookDetails = new BookDetailsDto
+                {
+                    Chapters =
+                    [
+                        new ChapterDto
+                        {
+                            ChapterNumber = 1,
+                            Pages = 15
+                        },
+                        new ChapterDto
+                        {
+                            ChapterNumber = 2,
+                            Pages = 18
+                        },
+                        new ChapterDto
+                        {
+                            ChapterNumber = 3,
+                            Pages = 20
+                        }
+                    ]
+                }
             }
         };
     }

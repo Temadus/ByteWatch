@@ -1,4 +1,7 @@
 using ByteWatch.Shared.Enums;
+using ByteWatch.Api.Entities.Movie;
+using ByteWatch.Api.Entities.Series;
+using ByteWatch.Api.Entities.Book;
 
 namespace ByteWatch.Api.Entities;
 
@@ -6,12 +9,17 @@ public class MediaEntity
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
     public string Title { get; set; } = "";
-    public string Subtitle { get; set; } = "";
-    public MediaType Type { get; set; } = MediaType.Movie;
+    public string? Description { get; set; }
+    public MediaType Type { get; set; }
+    public MediaSubType? SubType { get; set; }
     public string? Year { get; set; }
     public string? PosterUrl { get; set; }
-    public string RatingText { get; set; } = "";
-    public double Progress { get; set; }
-    public string ProgressText { get; set; } = "";
-    public string? Description { get; set; }
+    public double OverallRating { get; set; }
+    public string? Creator { get; set; }
+    public string? Tags { get; set; }
+
+    // Navigation Properties
+    public MovieDetailsEntity? MovieDetails { get; set; }
+    public SeriesDetailsEntity? SeriesDetails { get; set; }
+    public BookDetailsEntity? BookDetails { get; set; }
 }

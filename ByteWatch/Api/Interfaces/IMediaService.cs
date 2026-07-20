@@ -4,14 +4,9 @@ namespace ByteWatch.Api.Interfaces;
 
 public interface IMediaService
 {
-    List<MediaDto> GetAll();
-
-    MediaDto? GetById(string id);
-
-    MediaDto Create(MediaDto media);
-
-    bool Update(string id, MediaDto media);
-    bool UpdateProperty(string id, string property, string value);
-
-    bool Delete(string id);
+    Task<List<MediaDto>> GetAllAsync();
+    Task<MediaDto?> GetByIdAsync(string id);
+    Task<MediaDto> CreateAsync(CreateMediaDto media);
+    Task<bool> UpdateAsync(string id, MediaDto media);
+    Task<bool> DeleteAsync(string id);
 }

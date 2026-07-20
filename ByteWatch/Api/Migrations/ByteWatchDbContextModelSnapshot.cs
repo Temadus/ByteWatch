@@ -16,30 +16,68 @@ namespace Api.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.9");
 
+            modelBuilder.Entity("ByteWatch.Api.Entities.Book.BookDetailsEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("CharacterCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("PageCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("WordCount")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("BookDetails");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Book.ChapterEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("BookMediaId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ChapterNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PageCount")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookMediaId");
+
+                    b.ToTable("Chapters");
+                });
+
             modelBuilder.Entity("ByteWatch.Api.Entities.MediaEntity", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Creator")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
+
+                    b.Property<double>("OverallRating")
+                        .HasColumnType("REAL");
 
                     b.Property<string>("PosterUrl")
                         .HasColumnType("TEXT");
 
-                    b.Property<double>("Progress")
-                        .HasColumnType("REAL");
+                    b.Property<int?>("SubType")
+                        .HasColumnType("INTEGER");
 
-                    b.Property<string>("ProgressText")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("RatingText")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Subtitle")
-                        .IsRequired()
+                    b.Property<string>("Tags")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Title")
@@ -55,6 +93,169 @@ namespace Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Media");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Movie.MovieDetailsEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Hours")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Minutes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("Seconds")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MovieDetails");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.SeasonEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("SeasonNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SeriesMediaId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SeriesMediaId");
+
+                    b.ToTable("Seasons");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Series.EpisodeEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EpisodeNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("Minutes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SeasonId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("Seconds")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SeasonId");
+
+                    b.ToTable("Episodes");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Series.SeriesDetailsEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SeriesDetails");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Book.BookDetailsEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Entities.MediaEntity", "Media")
+                        .WithOne("BookDetails")
+                        .HasForeignKey("ByteWatch.Api.Entities.Book.BookDetailsEntity", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Media");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Book.ChapterEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Entities.Book.BookDetailsEntity", "Book")
+                        .WithMany("Chapters")
+                        .HasForeignKey("BookMediaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Movie.MovieDetailsEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Entities.MediaEntity", "Media")
+                        .WithOne("MovieDetails")
+                        .HasForeignKey("ByteWatch.Api.Entities.Movie.MovieDetailsEntity", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Media");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.SeasonEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Entities.Series.SeriesDetailsEntity", "Series")
+                        .WithMany("Seasons")
+                        .HasForeignKey("SeriesMediaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Series.EpisodeEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Entities.SeasonEntity", "Season")
+                        .WithMany("Episodes")
+                        .HasForeignKey("SeasonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Season");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Series.SeriesDetailsEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Entities.MediaEntity", "Media")
+                        .WithOne("SeriesDetails")
+                        .HasForeignKey("ByteWatch.Api.Entities.Series.SeriesDetailsEntity", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Media");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Book.BookDetailsEntity", b =>
+                {
+                    b.Navigation("Chapters");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.MediaEntity", b =>
+                {
+                    b.Navigation("BookDetails");
+
+                    b.Navigation("MovieDetails");
+
+                    b.Navigation("SeriesDetails");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.SeasonEntity", b =>
+                {
+                    b.Navigation("Episodes");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.Series.SeriesDetailsEntity", b =>
+                {
+                    b.Navigation("Seasons");
                 });
 #pragma warning restore 612, 618
         }

@@ -16,14 +16,16 @@ public class MediaController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult GetAll()
+    public async Task<IActionResult> GetAll()
     {
-        return Ok(_mediaService.GetAll());
+        var media = await _mediaService.GetAllAsync();
+
+        return Ok(media);
     }
     [HttpGet("{id}")]
-    public IActionResult GetById(string id)
+    public async Task<IActionResult> GetById(string id)
     {
-        var media = _mediaService.GetById(id);
+        var media = await _mediaService.GetByIdAsync(id);
 
         if (media == null)
             return NotFound();
@@ -32,36 +34,26 @@ public class MediaController : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult Create(MediaDto media)
+    public async Task<IActionResult> Create(CreateMediaDto media)
     {
-        var created = _mediaService.Create(media);
+        var created = await _mediaService.CreateAsync(media);
 
         return Ok(created);
     }
     [HttpPut("{id}")]
-    public IActionResult Update(string id, MediaDto media)
+    public async Task<IActionResult> Update(string id, MediaDto media)
     {
-        var updated = _mediaService.Update(id, media);
+        var updated = await _mediaService.UpdateAsync(id, media);
 
         if (!updated)
             return NotFound();
 
-        return Ok();
-    }
-    [HttpPut("{id}/{property}")]
-    public IActionResult UpdateProperty(string id, string property, [FromBody] string value)
-    {
-        var updated = _mediaService.UpdateProperty(id, property, value);
-
-        if (!updated)
-            return NotFound();
-        
         return Ok();
     }
     [HttpDelete("{id}")]
-    public IActionResult Delete(string id)
+    public async Task<IActionResult> Delete(string id)
     {
-        var deleted = _mediaService.Delete(id);
+        var deleted = await _mediaService.DeleteAsync(id);
 
         if (!deleted)
             return NotFound();

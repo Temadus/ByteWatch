@@ -1,161 +1,50 @@
-using ByteWatch.Api.Database;
-using ByteWatch.Api.Entities;
 using ByteWatch.Api.Interfaces;
+using ByteWatch.Api.Mappers;
 using ByteWatch.Shared.DTOs;
-using Microsoft.EntityFrameworkCore;
 
 namespace ByteWatch.Api.Service;
 
 public class MediaService : IMediaService
 {
-    private readonly ByteWatchDbContext _context;
+    private readonly IMediaRepository _repository;
 
-    public MediaService(ByteWatchDbContext context)
+    public MediaService(IMediaRepository repository)
     {
-        _context = context;
+        _repository = repository;
     }
 
-    public List<MediaDto> GetAll()
+    public async Task<List<MediaDto>> GetAllAsync()
     {
-        return _context.Media
-            .Select(media => new MediaDto
-            {
-                Id = media.Id,
-                Title = media.Title,
-                Subtitle = media.Subtitle,
-                Type = media.Type,
-                Year = media.Year,
-                PosterUrl = media.PosterUrl,
-                RatingText = media.RatingText,
-                Progress = media.Progress,
-                ProgressText = media.ProgressText,
-                Description = media.Description
-            })
-            .ToList();
+        var media = await _repository.GetAllAsync();
+
+        return MediaMapper.ToDtoList(media);
     }
-    public MediaDto? GetById(string id)
+    public async Task<MediaDto?> GetByIdAsync(string id)
     {
-        var media = _context.Media
-            .FirstOrDefault(x => x.Id == id);
+        var media = await _repository.GetByIdAsync(id);
 
         if (media == null)
             return null;
-        
-        return new MediaDto
-        {
-            Id = media.Id,
-            Title = media.Title,
-            Subtitle = media.Subtitle,
-            Type = media.Type,
-            Year = media.Year,
-            PosterUrl = media.PosterUrl,
-            RatingText = media.RatingText,
-            Progress = media.Progress,
-            ProgressText = media.ProgressText,
-            Description = media.Description
-        };
+
+        return MediaMapper.ToDto(media);
     }
 
-    public MediaDto Create(MediaDto media)
+    public async Task<MediaDto> CreateAsync(CreateMediaDto media)
     {
-        // test if ID was alreade created
-        if (string.IsNullOrWhiteSpace(media.Id))
-        {
-            do
-            {
-                media.Id = Guid.NewGuid().ToString();
-            } while (_context.Media.Any(x => x.Id == media.Id));
-        }
-        else
-        {
-            // Id was given
-            var existing = _context.Media
-                .FirstOrDefault(x => x.Id == media.Id);
-            
-            if (existing != null)
-            {
-                throw new InvalidOperationException($"Meida with ID '{media.Id}' already exists");
-            }
-        }
+        var entity = MediaMapper.ToEntity(media);
 
-        var entity = new MediaEntity
-        {
-            Id = media.Id,
-            Title = media.Title,
-            Subtitle = media.Subtitle,
-            Type = media.Type,
-            Year = media.Year,
-            PosterUrl = media.PosterUrl,
-            RatingText = media.RatingText,
-            Progress = media.Progress,
-            ProgressText = media.ProgressText,
-            Description = media.Description  
-        };
+        entity = await _repository.CreateAsync(entity);
 
-        _context.Media.Add(entity);
-        _context.SaveChanges();
-        return media;
+        return MediaMapper.ToDto(entity);
     }
-    public bool Update(string id, MediaDto media)
+    public async Task<bool> UpdateAsync(string id, MediaDto media)
     {
-        var existing = _context.Media
-            .FirstOrDefault(x => x.Id == id);
+        var entity = MediaMapper.ToEntity(media);
 
-        if (existing == null)
-            return false;
-
-        existing.Title = media.Title;
-        existing.Subtitle = media.Subtitle;
-        existing.Type = media.Type;
-        existing.Year = media.Year;
-        existing.PosterUrl = media.PosterUrl;
-        existing.RatingText = media.RatingText;
-        existing.Progress = media.Progress;
-        existing.ProgressText = media.ProgressText;
-        existing.Description = media.Description;
-
-        _context.SaveChanges();
-        return true;
+        return await _repository.UpdateAsync(id, entity);
     }
-    public bool UpdateProperty(string id, string property, string value)
+    public async Task<bool> DeleteAsync(string id)
     {
-        var media = _context.Media
-            .FirstOrDefault(x => x.Id == id);
-
-        if (media == null)
-            return false;
-
-        var propertyInfo = typeof(MediaEntity)
-            .GetProperty(property);
-
-        if (propertyInfo == null)
-            return false;
-
-        try
-        {
-            var convertedValue = Convert.ChangeType(value, propertyInfo.PropertyType);
-
-            propertyInfo.SetValue(media, convertedValue);
-
-            _context.SaveChanges();
-
-            return true;
-        }
-        catch
-        {
-            return false;
-        }
-    }
-    public bool Delete(string id)
-    {
-        var media = _context.Media
-            .FirstOrDefault(x => x.Id == id);
-
-        if (media == null)
-            return false;
-        
-        _context.Media.Remove(media);
-        _context.SaveChanges();
-        return true;
+        return await _repository.DeleteAsync(id);
     }
 }
