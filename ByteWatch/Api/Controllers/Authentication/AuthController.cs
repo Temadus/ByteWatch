@@ -3,7 +3,7 @@ using ByteWatch.Shared.DTOs.Auth;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ByteWatch.Api.Controllers;
+namespace ByteWatch.Api.Controllers.Authentication;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -31,6 +31,8 @@ public class AuthController : ControllerBase
         {
             return BadRequest(result.Errors);
         }
+
+        await _userManager.AddToRoleAsync(user, Roles.User);
 
         return Ok(new
         {
