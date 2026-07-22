@@ -1,3 +1,4 @@
+using System.Text;
 using ByteWatch.Api.Interfaces;
 using ByteWatch.Api.Service;
 using ByteWatch.Api.Database;
@@ -5,9 +6,8 @@ using ByteWatch.Api.Repositories;
 using ByteWatch.Api.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +23,7 @@ builder.Services.AddDbContext<ByteWatchDbContext>(options =>
 builder.Services
     .AddIdentityCore<ApplicationUser>()
     .AddRoles<IdentityRole>()
+    .AddSignInManager()
     .AddEntityFrameworkStores<ByteWatchDbContext>();
 
 builder.Services
@@ -38,7 +39,8 @@ builder.Services
     {
         var jwt = builder.Configuration
             .GetSection(JwtOptions.SectionName)
-            .Get<JwtOptions>();
+            .Get<JwtOptions>()
+            ?? throw new InvalidOperationException("Jwt configuration missing.");
 
         options.TokenValidationParameters =
             new TokenValidationParameters
@@ -53,7 +55,9 @@ builder.Services
 
                 ValidateIssuerSigningKey = true,
                 IssuerSigningKey =
-                    new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.SecretKey))
+                    new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.SecretKey)),
+
+                ClockSkew = TimeSpan.Zero
             };
     });
 

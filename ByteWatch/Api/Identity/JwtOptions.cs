@@ -7,4 +7,5 @@ public class JwtOptions
     public string Audience { get; set; } = "";
     public string SecretKey { get; set; } = "";
     public int ExpirationMinutes { get; set; }
+    public int RefreshExpirationDays { get; set; }
 }
