@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
-namespace ByteWatch.Api.Service;
+namespace ByteWatch.Api.Services;
 
 public class TokenService : ITokenService
 {

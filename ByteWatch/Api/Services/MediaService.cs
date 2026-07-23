@@ -2,7 +2,7 @@ using ByteWatch.Api.Interfaces;
 using ByteWatch.Api.Mappers;
 using ByteWatch.Shared.DTOs;
 
-namespace ByteWatch.Api.Service;
+namespace ByteWatch.Api.Services;
 
 public class MediaService : IMediaService
 {

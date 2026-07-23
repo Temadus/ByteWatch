@@ -1,4 +1,4 @@
-namespace ByteWatch.Shared.DTOs.Auth.Responses;
+namespace ByteWatch.Shared.DTOs.Responses;
 
 public class UserResponseDto
 {
