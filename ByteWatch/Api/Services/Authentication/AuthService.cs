@@ -125,6 +125,19 @@ public class AuthService : IAuthService
 
         return await CreateLoginResponseAsync(user, accessToken, newsession);
     }
+    
+    public async Task<bool> LogoutAsync(LogoutDto dto)
+    {
+        var session = await FindSessionByRefreshTokenAsync(dto.RefreshToken);
+
+        if (session is null)
+            return false;
+
+        session.RevokedAt = DateTime.UtcNow;
+        await _db.SaveChangesAsync();
+
+        return true;
+    }
     #endregion
     #region Methods
     private async Task<ApplicationUser?> FindUserAsync(string login)
