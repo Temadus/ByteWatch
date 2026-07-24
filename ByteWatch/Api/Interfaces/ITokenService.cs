@@ -5,7 +5,7 @@ namespace ByteWatch.Api.Interfaces;
 
 public interface ITokenService
 {
-    Task<string> CreateAccessToken(ApplicationUser user);
+    Task<string> GenerateAccessToken(ApplicationUser user);
     string GenerateRefreshToken();
-    ClaimsPrincipal? GetPrincipalFromExpiredToken(string token);
+    public ClaimsPrincipal? GetPrincipalFromExpiredToken(string token);
 }

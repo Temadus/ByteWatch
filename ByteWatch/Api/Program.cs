@@ -110,7 +110,7 @@ builder.Services.AddSwaggerGen(options =>
         BearerFormat = "JWT",
         Name = "Authorization",
         In = Microsoft.OpenApi.ParameterLocation.Header,
-        Description = "Enter: Bearer {you JWT token}"
+        Description = "Enter: Bearer {your JWT token}"
     });
 
     options.AddSecurityRequirement(document => new Microsoft.OpenApi.OpenApiSecurityRequirement

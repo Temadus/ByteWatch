@@ -21,7 +21,7 @@ public class TokenService : ITokenService
         _userManager = userManager;
     }
 
-    public async Task<string> CreateAccessToken(ApplicationUser user)
+    public async Task<string> GenerateAccessToken(ApplicationUser user)
     {
         var roles = await _userManager.GetRolesAsync(user);
 

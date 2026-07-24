@@ -8,4 +8,5 @@ public interface IAuthService
     Task<RegisterResponseDto> RegisterAsync(RegisterDto dto);
     Task<LoginResponseDto> LoginAsync(LoginDto dto);
     Task<UserResponseDto?> GetCurrentUserAsync(string userId);
+    Task<LoginResponseDto> RefreshAsync(RefreshTokenDto dto);
 }

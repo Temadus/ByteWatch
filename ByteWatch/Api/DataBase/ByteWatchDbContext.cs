@@ -42,6 +42,9 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<UserMediaEntity> UserMedia =>
         Set<UserMediaEntity>();
 
+    public DbSet<RefreshTokenSession> RefreshTokenSessions =>
+        Set<RefreshTokenSession>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -106,6 +109,21 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
             .WithMany()
             .HasForeignKey(x => x.MediaId)
             .OnDelete(DeleteBehavior.Cascade);
+        #endregion
+        #region RefreshTokenSession
+        modelBuilder.Entity<RefreshTokenSession>()
+            .HasOne(x => x.User)
+            .WithMany(x => x.RefreshSessions)
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<RefreshTokenSession>()
+            .HasIndex(x => x.RefreshToken)
+                .IsUnique();
+
+        modelBuilder.Entity<RefreshTokenSession>()
+            .Property(x => x.DeviceName)
+            .IsRequired();
         #endregion
     }
 }

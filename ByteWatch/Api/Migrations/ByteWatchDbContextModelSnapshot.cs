@@ -115,6 +115,52 @@ namespace Api.Migrations
                     b.ToTable("MovieDetails");
                 });
 
+            modelBuilder.Entity("ByteWatch.Api.Entities.RefreshTokenSession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeviceId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeviceName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("LastUsedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Platform")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RefreshToken")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RefreshToken")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshTokenSessions");
+                });
+
             modelBuilder.Entity("ByteWatch.Api.Entities.SeasonEntity", b =>
                 {
                     b.Property<string>("Id")
@@ -247,12 +293,6 @@ namespace Api.Migrations
 
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("INTEGER");
-
-                    b.Property<string>("RefreshToken")
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime?>("RefreshTokenExpiry")
-                        .HasColumnType("TEXT");
 
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("TEXT");
@@ -437,6 +477,17 @@ namespace Api.Migrations
                     b.Navigation("Media");
                 });
 
+            modelBuilder.Entity("ByteWatch.Api.Entities.RefreshTokenSession", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Identity.ApplicationUser", "User")
+                        .WithMany("RefreshSessions")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("ByteWatch.Api.Entities.SeasonEntity", b =>
                 {
                     b.HasOne("ByteWatch.Api.Entities.Series.SeriesDetailsEntity", "Series")
@@ -566,6 +617,8 @@ namespace Api.Migrations
 
             modelBuilder.Entity("ByteWatch.Api.Identity.ApplicationUser", b =>
                 {
+                    b.Navigation("RefreshSessions");
+
                     b.Navigation("UserMedias");
                 });
 #pragma warning restore 612, 618

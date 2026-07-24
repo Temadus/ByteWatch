@@ -1,12 +1,8 @@
 using System.Security.Claims;
-using ByteWatch.Api.Identity;
 using ByteWatch.Api.Interfaces;
 using ByteWatch.Shared.DTOs.Auth;
-using ByteWatch.Shared.DTOs.Responses;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
 
 namespace ByteWatch.Api.Controllers.Authentication;
 
@@ -14,13 +10,15 @@ namespace ByteWatch.Api.Controllers.Authentication;
 [Route("api/[controller]")]
 public class AuthController : ControllerBase
 {
+    #region Dependency injection
     private readonly IAuthService _authenticationService;
     
     public AuthController(IAuthService authenticationService)
     {
         _authenticationService = authenticationService;
     }
-
+    #endregion 
+    #region Controllers
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterDto dto)
     {
@@ -32,7 +30,7 @@ public class AuthController : ControllerBase
         return Ok(response);
     }
     [HttpPost("login")]
-    public async Task<IActionResult> Login(LoginDto dto)
+    public async Task<IActionResult> Login([FromBody] LoginDto dto)
     {
         var response = await _authenticationService.LoginAsync(dto);
 
@@ -46,8 +44,6 @@ public class AuthController : ControllerBase
     [HttpGet("me")]
     public async Task<IActionResult> Me()
     {
-        Console.WriteLine("Me endpoint reached");
-
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         if (string.IsNullOrWhiteSpace(userId))
@@ -60,4 +56,16 @@ public class AuthController : ControllerBase
 
         return Ok(response);
     }
+
+    [HttpPost("refresh")]
+    public async Task<IActionResult> Refresh([FromBody] RefreshTokenDto dto)
+    {
+        var response = await _authenticationService.RefreshAsync(dto);
+
+        if (!response.Success)
+            return Unauthorized(response);
+
+        return Ok(response);
+    }
+    #endregion
 }
