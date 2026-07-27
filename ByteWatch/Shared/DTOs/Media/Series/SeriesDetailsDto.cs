@@ -1,4 +1,4 @@
-namespace ByteWatch.Shared.DTOs.Series;
+namespace ByteWatch.Shared.DTOs.Media.Series;
 
 public class SeriesDetailDto
 {

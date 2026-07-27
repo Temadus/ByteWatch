@@ -1,6 +1,6 @@
-using ByteWatch.Shared.DTOs;
+using ByteWatch.Shared.DTOs.Media;
 
-namespace ByteWatch.Api.Interfaces;
+namespace ByteWatch.Api.Interfaces.Media;
 
 public interface IMediaService
 {

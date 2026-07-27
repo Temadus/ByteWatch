@@ -1,6 +1,6 @@
-using ByteWatch.Api.Interfaces;
+using ByteWatch.Api.Interfaces.Media;
 using ByteWatch.Api.Mappers;
-using ByteWatch.Shared.DTOs;
+using ByteWatch.Shared.DTOs.Media;
 
 namespace ByteWatch.Api.Services;
 

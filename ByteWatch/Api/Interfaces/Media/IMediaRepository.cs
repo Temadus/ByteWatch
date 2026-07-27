@@ -1,6 +1,6 @@
 using ByteWatch.Api.Entities;
 
-namespace ByteWatch.Api.Interfaces;
+namespace ByteWatch.Api.Interfaces.Media;
 
 public interface IMediaRepository
 {

@@ -1,7 +1,7 @@
-using ByteWatch.Shared.DTOs;
-using ByteWatch.Shared.DTOs.Movie;
-using ByteWatch.Shared.DTOs.Series;
-using ByteWatch.Shared.DTOs.Book;
+using ByteWatch.Shared.DTOs.Media;
+using ByteWatch.Shared.DTOs.Media.Movie;
+using ByteWatch.Shared.DTOs.Media.Series;
+using ByteWatch.Shared.DTOs.Media.Book;
 using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.Api.DataBase;

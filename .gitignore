@@ -480,3 +480,23 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# ASP.NET Core local configuration with secrets
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/appsettings.*.local.json
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables
+*.env
+
+# User secrets
+secrets.json
+
+# Local API key / credentials
+**/appsettings.Local.json
+**/appsettings.Private.json

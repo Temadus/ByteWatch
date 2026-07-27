@@ -1,5 +1,6 @@
 using System.Text;
 using ByteWatch.Api.Interfaces;
+using ByteWatch.Api.Interfaces.Media;
 using ByteWatch.Api.Services;
 using ByteWatch.Api.Services.Authentication;
 using ByteWatch.Api.Database;

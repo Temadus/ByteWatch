@@ -1,4 +1,4 @@
-namespace ByteWatch.Shared.DTOs.Movie;
+namespace ByteWatch.Shared.DTOs.Media.Movie;
 
 public class MovieDetailsDto
 {

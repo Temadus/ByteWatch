@@ -1,5 +1,5 @@
-using ByteWatch.Api.Interfaces;
-using ByteWatch.Shared.DTOs;
+using ByteWatch.Api.Interfaces.Media;
+using ByteWatch.Shared.DTOs.Media;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ByteWatch.Api.Controllers;

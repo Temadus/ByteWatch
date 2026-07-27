@@ -1,6 +1,6 @@
 using ByteWatch.Api.Database;
 using ByteWatch.Api.Entities;
-using ByteWatch.Api.Interfaces;
+using ByteWatch.Api.Interfaces.Media;
 using Microsoft.EntityFrameworkCore;
 
 namespace ByteWatch.Api.Repositories;

@@ -1,4 +1,4 @@
-namespace ByteWatch.Shared.DTOs.Book;
+namespace ByteWatch.Shared.DTOs.Media.Book;
 
 public class ChapterDto
 {

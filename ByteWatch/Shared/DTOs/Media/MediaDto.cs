@@ -1,9 +1,9 @@
 using ByteWatch.Shared.Enums;
-using ByteWatch.Shared.DTOs.Movie;
-using ByteWatch.Shared.DTOs.Series;
-using ByteWatch.Shared.DTOs.Book;
+using ByteWatch.Shared.DTOs.Media.Movie;
+using ByteWatch.Shared.DTOs.Media.Series;
+using ByteWatch.Shared.DTOs.Media.Book;
 
-namespace ByteWatch.Shared.DTOs;
+namespace ByteWatch.Shared.DTOs.Media;
 
 public class MediaDto
 {
