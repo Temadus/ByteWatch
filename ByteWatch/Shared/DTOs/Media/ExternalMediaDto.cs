@@ -1,3 +1,5 @@
+using ByteWatch.Shared.DTOs.Media.Movie;
+using ByteWatch.Shared.DTOs.Media.Series;
 using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.Shared.DTOs.Media;
@@ -5,7 +7,7 @@ namespace ByteWatch.Shared.DTOs.Media;
 public class ExternalMediaDto
 {
     // External source
-    public string ExternalProvider { get; set; } = "";
+    public ExternalProvider ExternalProvider { get; set; }
     public string ExternalId { get; set; } = "";
 
     // General media data
@@ -20,4 +22,8 @@ public class ExternalMediaDto
     public string? PosterUrl { get; set; }
 
     public string? Creator { get; set; }
+
+    // Type depending info
+    public ExternalMovieDto? MovieDetails { get; set; }
+    public ExternalSeriesDto? SeriesDetails { get; set; }
 }

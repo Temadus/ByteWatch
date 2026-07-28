@@ -11,19 +11,27 @@ namespace ByteWatch.Api.Controllers;
 [Route("api/externalmedia")]
 public class ExternalMediaController : ControllerBase
 {
-    [HttpGet("search")]
-    [ProducesResponseType(typeof(List<ExternalMediaDto>), StatusCodes.Status200OK)]
-    public async Task<IActionResult> Search([FromQuery] string title, [FromQuery] MediaType type)
+    private readonly IExternalManager _externalManager;
+
+    public ExternalMediaController(IExternalManager externalManager)
     {
-        var providers = new List<IExternalMediaProvider>
-        {
-            new TestExternalMediaProvider()
-        };
+        _externalManager = externalManager;
+    }
 
-        var manager = new ExternalMediaManager(providers);
+    [HttpGet("search")]
+    public async Task<ActionResult<List<ExternalMediaPreviewDto>>> Search(string title, MediaType type)
+    {
+        return Ok(await _externalManager.SearchAsync(title, type));
+    }
 
-        var result = await manager.SearchAsync(title, type);
+    [HttpGet("details")]
+    public async Task<ActionResult<ExternalMediaDto>> Details([FromQuery] ExternalProvider providerName, [FromQuery] string externalId, [FromQuery] MediaType type)
+    {
+        var media = await _externalManager.GetDetailsAsync(providerName, externalId, type);
 
-        return Ok(result);
+        if (media == null)
+            return NotFound();
+
+        return Ok(media);
     }
 }

@@ -3,6 +3,9 @@ using ByteWatch.Api.Interfaces;
 using ByteWatch.Api.Interfaces.Media;
 using ByteWatch.Api.Services;
 using ByteWatch.Api.Services.Authentication;
+using ByteWatch.Api.Services.ExternalMedia;
+using ByteWatch.Api.Services.ExternalMedia.Options;
+using ByteWatch.Api.Services.ExternalMedia.Providers.Tmdb;
 using ByteWatch.Api.Database;
 using ByteWatch.Api.Repositories;
 using ByteWatch.Api.Identity;
@@ -11,11 +14,16 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Authentication;
+using ByteWatch.Api.Interfaces.Media.ExternalMedia;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<JwtOptions>(
     builder.Configuration.GetSection(JwtOptions.SectionName)
+);
+
+builder.Services.Configure<ExternalApiOptions>(
+    builder.Configuration.GetSection(ExternalApiOptions.SectionName)
 );
 
 builder.Services.AddDbContext<ByteWatchDbContext>(options =>
@@ -91,6 +99,9 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IMediaRepository, MediaRepository>();
 builder.Services.AddScoped<IMediaService, MediaService>();
+
+builder.Services.AddScoped<IExternalManager, ExternalMediaManager>();
+builder.Services.AddHttpClient<IExternalMediaProvider, TmdbProvider>();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi

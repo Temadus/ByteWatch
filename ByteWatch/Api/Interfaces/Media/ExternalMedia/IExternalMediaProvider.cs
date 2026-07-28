@@ -5,9 +5,11 @@ namespace ByteWatch.Api.Interfaces.Media.ExternalMedia;
 
 public interface IExternalMediaProvider
 {
-    string ProviderName { get; }
+    ExternalProvider ProviderName { get; }
 
     bool Supports(MediaType type);
     
-    Task<List<ExternalMediaDto>> SearchAsync(string title, MediaType type);
+    Task<List<ExternalMediaPreviewDto>> SearchAsync(string title, MediaType type);
+
+    Task<ExternalMediaDto?> GetDetailsAsync(string ExternalId, MediaType type);
 }

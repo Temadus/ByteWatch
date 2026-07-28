@@ -5,5 +5,6 @@ namespace ByteWatch.Api.Interfaces.Media.ExternalMedia;
 
 public interface IExternalManager
 {
-    Task<List<ExternalMediaDto>> SearchAsync(string title, MediaType type);
+    Task<List<ExternalMediaPreviewDto>> SearchAsync(string title, MediaType type);
+    Task<ExternalMediaDto?> GetDetailsAsync(ExternalProvider providerType, string externalId, MediaType type);
 }
