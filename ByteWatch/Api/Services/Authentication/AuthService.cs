@@ -85,6 +85,20 @@ public class AuthService : IAuthService
         return await CreateLoginResponseAsync(user, accessToken, session);
     }
 
+    public async Task<bool> LogoutAsync(LogoutDto dto)
+    {
+        var session = await FindSessionByRefreshTokenAsync(dto.RefreshToken);
+
+        if (session is null)
+            return false;
+
+        session.RevokedAt = DateTime.UtcNow;
+        await _db.SaveChangesAsync();
+
+        return true;
+    }
+
+
     public async Task<UserResponseDto?> GetCurrentUserAsync(string userId)
     {
         var user = await _userManager.FindByIdAsync(userId);
@@ -126,17 +140,17 @@ public class AuthService : IAuthService
         return await CreateLoginResponseAsync(user, accessToken, newsession);
     }
     
-    public async Task<bool> LogoutAsync(LogoutDto dto)
-    {
-        var session = await FindSessionByRefreshTokenAsync(dto.RefreshToken);
 
-        if (session is null)
+    public async Task<bool> ResetPasswordAsync(ResetPasswordDto dto)
+    {
+        var user = await _userManager.FindByIdAsync(dto.UserId);
+        if (user == null)
             return false;
 
-        session.RevokedAt = DateTime.UtcNow;
-        await _db.SaveChangesAsync();
+        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+        var result = await _userManager.ResetPasswordAsync(user, token, dto.NewPassword);
 
-        return true;
+        return result.Succeeded;
     }
     #endregion
     #region Methods

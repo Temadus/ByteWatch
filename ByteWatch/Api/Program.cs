@@ -39,7 +39,8 @@ builder.Services
         options.User.RequireUniqueEmail = true;
     })
     .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<ByteWatchDbContext>();
+    .AddEntityFrameworkStores<ByteWatchDbContext>()
+    .AddDefaultTokenProviders();
 
 builder.Services
     .AddAuthentication(options =>
@@ -115,6 +116,22 @@ builder.Services.AddControllers()
             new System.Text.Json.Serialization.JsonStringEnumConverter()
         );
     });
+
+builder.Services.AddAuthorization(options =>
+{
+    foreach(var permission in typeof(Permissions)
+        .GetFields()
+        .Where(x => x.FieldType == typeof(string)))
+    {
+        var value = permission.GetValue(null)?.ToString();
+        if (value == "*")
+            continue;
+
+        options.AddPolicy(value!, policy =>
+            policy.Requirements.Add(new PermissionRequirement(value!))
+        );
+    }
+});
 
 builder.Services.AddSwaggerGen(options =>
 {

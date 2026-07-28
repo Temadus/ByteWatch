@@ -39,6 +39,22 @@ public class AuthController : ControllerBase
 
         return Ok(response);
     }
+    [Authorize]
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout([FromBody] LogoutDto dto)
+    {
+        var success = await _authenticationService.LogoutAsync(dto);
+        if (!success)
+            return BadRequest(new
+            {
+                Message = "Invalid refresh token."
+            });
+
+        return Ok(new
+        {
+            Message = "Logout successful."
+        });
+    }
 
     [Authorize]
     [HttpGet("me")]
@@ -56,7 +72,6 @@ public class AuthController : ControllerBase
 
         return Ok(response);
     }
-
     [HttpPost("refresh")]
     public async Task<IActionResult> Refresh([FromBody] RefreshTokenDto dto)
     {
@@ -68,19 +83,19 @@ public class AuthController : ControllerBase
         return Ok(response);
     }
     
-    [HttpPost("logout")]
-    public async Task<IActionResult> Logout([FromBody] LogoutDto dto)
+    [HttpPost("reset-password")]
+    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
     {
-        var success = await _authenticationService.LogoutAsync(dto);
+        var success = await _authenticationService.ResetPasswordAsync(dto);
         if (!success)
             return BadRequest(new
             {
-                Message = "Invalid refresh token."
+                Message = "Password reset failed."
             });
-
+        
         return Ok(new
         {
-            Message = "Logout successful."
+            Message = "Password changed successfully."
         });
     }
     #endregion
