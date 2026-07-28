@@ -258,6 +258,31 @@ namespace Api.Migrations
                     b.ToTable("UserMedia");
                 });
 
+            modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaEpisodeEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EpisodeId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserMediaId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Watched")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EpisodeId");
+
+                    b.HasIndex("UserMediaId");
+
+                    b.ToTable("UserMediaEpisodes");
+                });
+
             modelBuilder.Entity("ByteWatch.Api.Identity.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
@@ -533,7 +558,7 @@ namespace Api.Migrations
             modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaEntity", b =>
                 {
                     b.HasOne("ByteWatch.Api.Entities.MediaEntity", "Media")
-                        .WithMany()
+                        .WithMany("UserMedias")
                         .HasForeignKey("MediaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -547,6 +572,25 @@ namespace Api.Migrations
                     b.Navigation("Media");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaEpisodeEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Entities.Series.EpisodeEntity", "Episode")
+                        .WithMany()
+                        .HasForeignKey("EpisodeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ByteWatch.Api.Entities.UserMediaEntity", "UserMedia")
+                        .WithMany("Episodes")
+                        .HasForeignKey("UserMediaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Episode");
+
+                    b.Navigation("UserMedia");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -612,6 +656,8 @@ namespace Api.Migrations
                     b.Navigation("MovieDetails");
 
                     b.Navigation("SeriesDetails");
+
+                    b.Navigation("UserMedias");
                 });
 
             modelBuilder.Entity("ByteWatch.Api.Entities.SeasonEntity", b =>
@@ -622,6 +668,11 @@ namespace Api.Migrations
             modelBuilder.Entity("ByteWatch.Api.Entities.Series.SeriesDetailsEntity", b =>
                 {
                     b.Navigation("Seasons");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaEntity", b =>
+                {
+                    b.Navigation("Episodes");
                 });
 
             modelBuilder.Entity("ByteWatch.Api.Identity.ApplicationUser", b =>

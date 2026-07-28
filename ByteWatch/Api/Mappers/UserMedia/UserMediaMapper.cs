@@ -14,7 +14,6 @@ public static class UserMediaMapper
             MediaId = entity.MediaId,
 
             Title = entity.Media.Title,
-            PosterUrl = entity.Media.PosterUrl,
             Type = entity.Media.Type,
 
             Status = entity.Status,

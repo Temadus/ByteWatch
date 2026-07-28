@@ -11,12 +11,14 @@ namespace ByteWatch.Api.Controllers;
 [Route("api/[controller]")]
 public class UserMediaController : ControllerBase
 {
+    #region Dependency injection
     private readonly IUserMediaService _userMediaService;
 
     public UserMediaController(IUserMediaService userMediaService)
     {
         _userMediaService = userMediaService;
     }
+    #endregion
 
     [HttpPost]
     public async Task<ActionResult<UserMediaDto>> Add([FromBody] CreateUserMediaDto dto)
@@ -40,6 +42,47 @@ public class UserMediaController : ControllerBase
             return Unauthorized();
 
         var media = await _userMediaService.GetMyMediaAsync(userId);
+
+        return Ok(media);
+    }
+    [HttpGet("userMediaId")]
+    public async Task<ActionResult<UserMediaDto>> Get(string userMediaId)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+            return Unauthorized();
+
+        var media = await _userMediaService.GetAsync(userId, userMediaId);
+        if (media == null)
+            return NotFound();
+        
+        return Ok(media);
+    }
+
+    [HttpDelete("{userMediaId}")]
+    public async Task<IActionResult> Delete(string userMediaId)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+            return Unauthorized();
+
+        var success = await _userMediaService.DeleteAsync(userId, userMediaId);
+        if (!success)
+            return NotFound();
+
+        return NoContent();
+    }
+
+    [HttpPut("{userMediaId}")]
+    public async Task<ActionResult<UserMediaDto>> Update([FromRoute] string userMediaId, [FromBody] UpdateUserMediaDto dto)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+            return Unauthorized();
+        
+        var media = await _userMediaService.UpdateAsync(userId, userMediaId, dto);
+        if (media == null)
+            return NotFound();
 
         return Ok(media);
     }

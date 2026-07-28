@@ -1,3 +1,5 @@
+using ByteWatch.Api.Entities.Series;
+
 namespace ByteWatch.Api.Entities;
 
 public class UserMediaEpisodeEntity
@@ -8,6 +10,7 @@ public class UserMediaEpisodeEntity
     public UserMediaEntity UserMedia { get; set; } = null!;
 
     public string EpisodeId { get; set; } = "";
+    public EpisodeEntity Episode { get; set; } = null!;
 
     public bool Watched { get; set; }
 }

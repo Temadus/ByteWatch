@@ -10,12 +10,14 @@ namespace ByteWatch.Api.Services.UserMedia;
 
 public class UserMediaService : IUserMediaService
 {
+    #region Dependency injection
     private readonly ByteWatchDbContext _db;
 
     public UserMediaService(ByteWatchDbContext db)
     {
         _db = db;
     }
+    #endregion
 
     public async Task<UserMediaDto?> AddAsync(string userId, CreateUserMediaDto dto)
     {
@@ -58,14 +60,51 @@ public class UserMediaService : IUserMediaService
             .Select(UserMediaMapper.Map)
             .ToList();
     }
-
-    Task<bool> IUserMediaService.DeleteAsync(string userId, string userMediaId)
+    public async Task<UserMediaDto?> GetAsync(string userId, string userMediaId)
     {
-        throw new NotImplementedException();
+        var userMedia = await _db.UserMedia
+            .Include(x => x.Media)
+            .FirstOrDefaultAsync(x =>
+                x.Id == userMediaId &&
+                x.UserId == userId);
+        if (userMedia == null)
+            return null;
+        
+        return UserMediaMapper.Map(userMedia);
     }
 
-    Task<UserMediaDto?> IUserMediaService.UpdateAsync(string userId, string userMediaId, UpdateUserMediaDto dto)
+    public async Task<bool> DeleteAsync(string userId, string userMediaId)
     {
-        throw new NotImplementedException();
+        var userMedia = await _db.UserMedia
+            .FirstOrDefaultAsync(x =>   
+                x.Id == userMediaId &&
+                x.UserId == userId);
+        if (userMedia == null)
+            return false;
+
+        _db.UserMedia.Remove(userMedia);
+        await _db.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<UserMediaDto?> UpdateAsync(string userId, string userMediaId, UpdateUserMediaDto dto)
+    {
+        var userMedia = await _db.UserMedia
+            .Include(x => x.Media)
+            .FirstOrDefaultAsync(x =>
+                x.Id == userMediaId &&
+                x.UserId == userId);
+        if (userMedia == null)
+            return null;
+
+        if (dto.Status.HasValue)
+            userMedia.Status = dto.Status.Value;
+        if (dto.UserRating.HasValue)
+            userMedia.UserRating = dto.UserRating;
+        if (dto.Progress.HasValue)
+            userMedia.Progress = dto.Progress.Value;
+
+        await _db.SaveChangesAsync();
+        return UserMediaMapper.Map(userMedia);
     }
 }

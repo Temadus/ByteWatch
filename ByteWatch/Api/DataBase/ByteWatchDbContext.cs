@@ -41,6 +41,8 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
     #endregion
     public DbSet<UserMediaEntity> UserMedia =>
         Set<UserMediaEntity>();
+    public DbSet<UserMediaEpisodeEntity> UserMediaEpisodes =>
+        Set<UserMediaEpisodeEntity>();
 
     public DbSet<RefreshTokenSession> RefreshTokenSessions =>
         Set<RefreshTokenSession>();
@@ -109,6 +111,19 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
             .WithMany(x => x.UserMedias)
             .HasForeignKey(x => x.MediaId)
             .OnDelete(DeleteBehavior.Cascade);
+        #region userMedia Episodes
+        modelBuilder.Entity<UserMediaEpisodeEntity>()
+            .HasOne(x => x.UserMedia)
+            .WithMany(x => x.Episodes)
+            .HasForeignKey(x => x.UserMediaId)
+            .OnDelete(DeleteBehavior.Cascade);
+        
+        modelBuilder.Entity<UserMediaEpisodeEntity>()
+            .HasOne(x => x.Episode)
+            .WithMany()
+            .HasForeignKey(x => x.EpisodeId)
+            .OnDelete(DeleteBehavior.Cascade);
+        #endregion
         #endregion
         #region RefreshTokenSession
         modelBuilder.Entity<RefreshTokenSession>()
