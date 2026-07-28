@@ -32,4 +32,6 @@ public class MediaEntity
     public MovieDetailsEntity? MovieDetails { get; set; }
     public SeriesDetailsEntity? SeriesDetails { get; set; }
     public BookDetailsEntity? BookDetails { get; set; }
+
+    public ICollection<UserMediaEntity> UserMedias { get; set; } = new List<UserMediaEntity>();
 }

@@ -106,7 +106,7 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<UserMediaEntity>()
             .HasOne(x => x.Media)
-            .WithMany()
+            .WithMany(x => x.UserMedias)
             .HasForeignKey(x => x.MediaId)
             .OnDelete(DeleteBehavior.Cascade);
         #endregion

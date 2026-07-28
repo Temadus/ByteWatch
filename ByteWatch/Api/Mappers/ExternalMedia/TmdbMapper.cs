@@ -4,7 +4,7 @@ using ByteWatch.Shared.DTOs.Media.Movie;
 using ByteWatch.Shared.DTOs.Media.Series;
 using ByteWatch.Shared.Enums;
 
-namespace ByteWatch.Api.Mappers.Media;
+namespace ByteWatch.Api.Mappers.ExternalMedia;
 
 public static class TmdbMapper
 {

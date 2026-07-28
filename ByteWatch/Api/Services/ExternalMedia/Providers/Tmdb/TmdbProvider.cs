@@ -1,5 +1,5 @@
 using ByteWatch.Api.Interfaces.Media.ExternalMedia;
-using ByteWatch.Api.Mappers.Media;
+using ByteWatch.Api.Mappers.ExternalMedia;
 using ByteWatch.Api.Services.ExternalMedia.Options;
 using ByteWatch.Api.Services.ExternalMedia.Providers.Tmdb.Models;
 using ByteWatch.Shared.DTOs.Media;

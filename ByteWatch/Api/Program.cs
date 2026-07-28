@@ -1,9 +1,11 @@
 using System.Text;
 using ByteWatch.Api.Interfaces;
 using ByteWatch.Api.Interfaces.Media;
+using ByteWatch.Api.Interfaces.UserMedia;
 using ByteWatch.Api.Services;
 using ByteWatch.Api.Services.Authentication;
 using ByteWatch.Api.Services.ExternalMedia;
+using ByteWatch.Api.Services.UserMedia;
 using ByteWatch.Api.Services.ExternalMedia.Options;
 using ByteWatch.Api.Services.ExternalMedia.Providers.Tmdb;
 using ByteWatch.Api.Database;
@@ -99,6 +101,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IMediaRepository, MediaRepository>();
 builder.Services.AddScoped<IMediaService, MediaService>();
+builder.Services.AddScoped<IUserMediaService, UserMediaService>();
 
 builder.Services.AddScoped<IExternalManager, ExternalMediaManager>();
 builder.Services.AddHttpClient<IExternalMediaProvider, TmdbProvider>();
