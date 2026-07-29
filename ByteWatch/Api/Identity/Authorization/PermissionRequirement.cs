@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 
-namespace ByteWatch.Api.Identity;
+namespace ByteWatch.Api.Identity.Authorization;
 
 public class PermissionRequirement : IAuthorizationRequirement
 {

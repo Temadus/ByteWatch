@@ -11,12 +11,13 @@ using ByteWatch.Api.Services.ExternalMedia.Providers.Tmdb;
 using ByteWatch.Api.Database;
 using ByteWatch.Api.Repositories;
 using ByteWatch.Api.Identity;
+using ByteWatch.Api.Identity.Authorization.Development;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.AspNetCore.Authentication;
 using ByteWatch.Api.Interfaces.Media.ExternalMedia;
+using ByteWatch.Api.Identity.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +27,10 @@ builder.Services.Configure<JwtOptions>(
 
 builder.Services.Configure<ExternalApiOptions>(
     builder.Configuration.GetSection(ExternalApiOptions.SectionName)
+);
+
+builder.Services.Configure<DevelopmentSettings>(
+    builder.Configuration.GetSection(DevelopmentSettings.SectionName)
 );
 
 builder.Services.AddDbContext<ByteWatchDbContext>(options =>
@@ -43,15 +48,8 @@ builder.Services
     .AddDefaultTokenProviders();
 
 builder.Services
-    .AddAuthentication(options =>
-    {
-        options.DefaultAuthenticateScheme =
-            JwtBearerDefaults.AuthenticationScheme;
-
-        options.DefaultChallengeScheme =
-            JwtBearerDefaults.AuthenticationScheme;
-    })
-    .AddJwtBearer(options =>
+    .AddAuthentication("Bearer")
+    .AddJwtBearer("Bearer", options =>
     {
         var jwt = builder.Configuration
             .GetSection(JwtOptions.SectionName)
@@ -98,6 +96,8 @@ builder.Services
         };
     });
 
+builder.Services.AddDevelopmentAuthentication(builder.Configuration, builder.Environment);
+
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IMediaRepository, MediaRepository>();
@@ -117,21 +117,7 @@ builder.Services.AddControllers()
         );
     });
 
-builder.Services.AddAuthorization(options =>
-{
-    foreach(var permission in typeof(Permissions)
-        .GetFields()
-        .Where(x => x.FieldType == typeof(string)))
-    {
-        var value = permission.GetValue(null)?.ToString();
-        if (value == "*")
-            continue;
-
-        options.AddPolicy(value!, policy =>
-            policy.Requirements.Add(new PermissionRequirement(value!))
-        );
-    }
-});
+builder.Services.AddPermissionAuthorization();
 
 builder.Services.AddSwaggerGen(options =>
 {

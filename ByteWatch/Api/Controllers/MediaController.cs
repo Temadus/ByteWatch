@@ -1,5 +1,7 @@
+using ByteWatch.Api.Identity.Permissions;
 using ByteWatch.Api.Interfaces.Media;
 using ByteWatch.Shared.DTOs.Media;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ByteWatch.Api.Controllers;
@@ -33,6 +35,7 @@ public class MediaController : ControllerBase
         return Ok(media);
     }
 
+    [Authorize(Policy = MediaPermissions.Create)]
     [HttpPost]
     public async Task<IActionResult> Create(CreateMediaDto media)
     {
@@ -40,6 +43,7 @@ public class MediaController : ControllerBase
 
         return Ok(created);
     }
+    [Authorize(Policy = MediaPermissions.Update)]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, MediaDto media)
     {
@@ -50,6 +54,7 @@ public class MediaController : ControllerBase
 
         return Ok();
     }
+    [Authorize(Policy = MediaPermissions.Delete)]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(string id)
     {
