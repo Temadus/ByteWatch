@@ -1,6 +1,9 @@
 using ByteWatch.Api.Identity;
+using ByteWatch.Api.Identity.Permissions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using ByteWatch.Api.Interfaces;
 
 namespace ByteWatch.Api.Controllers.Authentication;
 
@@ -8,13 +11,17 @@ namespace ByteWatch.Api.Controllers.Authentication;
 [Route("api/[controller]")]
 public class UserController : ControllerBase
 {
+    #region Dependency injection
     private readonly UserManager<ApplicationUser> _userManager;
-
-    public UserController(UserManager<ApplicationUser> userManager)
+    private readonly IUserService _userService;
+    public UserController(UserManager<ApplicationUser> userManager, IUserService userService)
     {
         _userManager = userManager;
+        _userService = userService;
     }
+    #endregion
 
+    [Authorize(Policy = UserPermissions.ViewAll)]
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -35,5 +42,16 @@ public class UserController : ControllerBase
         }
         
         return Ok(users);
+    }
+
+    [Authorize(Policy = UserPermissions.Delete)]
+    [HttpDelete("{userId}")]
+    public async Task<IActionResult> Delete(string userId)
+    {
+        var success = await _userService.DeleteAsync(userId);
+        if (!success)
+            return NotFound();
+
+        return NoContent();
     }
 }

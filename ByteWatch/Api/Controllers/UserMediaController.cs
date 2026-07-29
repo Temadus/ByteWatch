@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using ByteWatch.Api.Identity.Permissions;
 using ByteWatch.Api.Interfaces.UserMedia;
 using ByteWatch.Shared.DTOs.UserMedia;
 using Microsoft.AspNetCore.Authorization;
@@ -20,6 +21,7 @@ public class UserMediaController : ControllerBase
     }
     #endregion
 
+    [Authorize(Policy = UserMediaPermissions.Create)]
     [HttpPost]
     public async Task<ActionResult<UserMediaDto>> Add([FromBody] CreateUserMediaDto dto)
     {
@@ -59,6 +61,7 @@ public class UserMediaController : ControllerBase
         return Ok(media);
     }
 
+    [Authorize(Policy = UserMediaPermissions.DeleteOwn)]
     [HttpDelete("{userMediaId}")]
     public async Task<IActionResult> Delete(string userMediaId)
     {
@@ -73,6 +76,7 @@ public class UserMediaController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Policy = UserMediaPermissions.UpdateOwn)]
     [HttpPut("{userMediaId}")]
     public async Task<ActionResult<UserMediaDto>> Update([FromRoute] string userMediaId, [FromBody] UpdateUserMediaDto dto)
     {

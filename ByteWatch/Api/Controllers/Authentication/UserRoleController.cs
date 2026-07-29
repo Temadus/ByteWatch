@@ -1,7 +1,10 @@
 using ByteWatch.Api.Identity;
+using ByteWatch.Api.Identity.Permissions;
 using ByteWatch.Shared.DTOs.Auth;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using ByteWatch.Api.Identity.Permissions.Roles;
 
 namespace ByteWatch.Api.Controllers.Authentication;
 
@@ -36,6 +39,32 @@ public class UserRoleController : ControllerBase
         });
     }
 
+    [Authorize(Policy = RoleManagementPermissions.UpdateUser)]
+    [HttpPut("{userId}/user")]
+    public async Task<IActionResult> SetUser(string userId)
+    {
+        return await ChangeRole(userId, UserRole.Name);
+    }
+    [Authorize(Policy = RoleManagementPermissions.UpdateModerator)]
+    [HttpPut("{userId}/moderator")]
+    public async Task<IActionResult> SetModerator(string userId)
+    {
+        return await ChangeRole(userId, ModeratorRole.Name);
+    }
+    [Authorize(Policy = RoleManagementPermissions.UpdateAdmin)]
+    [HttpPut("{userId}/admin")]
+    public async Task<IActionResult> SetAdmin(string userId)
+    {
+        return await ChangeRole(userId, AdminRole.Name);
+    }
+    [Authorize(Policy = RoleManagementPermissions.UpdateDeveloper)]
+    [HttpPut("{userId}/developer")]
+    public async Task<IActionResult> SetDeveloper(string userId)
+    {
+        return await ChangeRole(userId, DeveloperRole.Name);
+    }
+
+    [Authorize(Policy = RoleManagementPermissions.UpdateDeveloper)]
     [HttpPost("{userId}/add/{role}")]
     public async Task<IActionResult> AddRole(string userId, string role)
     {
@@ -53,8 +82,8 @@ public class UserRoleController : ControllerBase
         {
             message = "Role added"
         });
-    }
-
+    } 
+    [Authorize(Policy = RoleManagementPermissions.UpdateDeveloper)]
     [HttpDelete("{userId}/remove/{role}")]
     public async Task<IActionResult> RemoveRole(string userId, string role)
     {
@@ -74,11 +103,9 @@ public class UserRoleController : ControllerBase
         });
     }
 
-    [HttpPut("{userId}")]
-    public async Task<IActionResult> UpdateRole(string userId, UpdateRoleDto dto)
+    private async Task<IActionResult> ChangeRole(string userId, string role)
     {
         var user = await _userManager.FindByIdAsync(userId);
-
         if (user == null)
             return NotFound();
 
@@ -86,14 +113,14 @@ public class UserRoleController : ControllerBase
 
         await _userManager.RemoveFromRolesAsync(user, currentRoles);
 
-        var result = await _userManager.AddToRoleAsync(user, dto.Role);
+        var result = await _userManager.AddToRoleAsync(user, role);
 
         if (!result.Succeeded)
             return BadRequest(result.Errors);
 
         return Ok(new
         {
-            message = "Role updated"
+            message = $"Role changed to {role}"
         });
     }
 }

@@ -20,13 +20,6 @@ public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionReq
             if (!PermissionRegistry.RolePermissions.TryGetValue(role, out var permissions))
                 continue;
 
-            // Developer has all permissions
-            if (permissions.Contains(DeveloperRole.All))
-            {
-                context.Succeed(requirement);
-                return Task.CompletedTask;
-            }
-
             // Check required permission
             if (permissions.Contains(requirement.Permission))
             {

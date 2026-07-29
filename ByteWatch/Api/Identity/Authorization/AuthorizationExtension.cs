@@ -18,9 +18,6 @@ public static class AuthorizationExtension
 
             foreach (var permission in permissions)
             {
-                if (permission == DeveloperRole.All)
-                    continue;
-
                 options.AddPolicy(permission, policy =>
                 {
                     policy.AddRequirements(new PermissionRequirement(permission));

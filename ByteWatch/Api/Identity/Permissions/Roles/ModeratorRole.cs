@@ -10,6 +10,8 @@ public static class ModeratorRole
         UserMediaPermissions.UpdateOwn,
         UserMediaPermissions.DeleteOwn,
 
-        UserPermissions.View
+        MediaPermissions.Create,
+        MediaPermissions.Update,
+        MediaPermissions.Delete
     };
 }

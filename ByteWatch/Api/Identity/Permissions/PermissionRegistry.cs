@@ -4,6 +4,14 @@ namespace ByteWatch.Api.Identity.Permissions;
 
 public static class PermissionRegistry
 {
+    public static readonly string[] AllPermissions =
+        MediaPermissions.All
+            .Concat(UserMediaPermissions.All)
+            .Concat(UserPermissions.All)
+            .Concat(RoleManagementPermissions.All)
+            .Distinct()
+            .ToArray();
+
     public static readonly Dictionary<string, string[]> RolePermissions =
         new()
         {
@@ -24,7 +32,7 @@ public static class PermissionRegistry
 
             {
                 DeveloperRole.Name,
-                DeveloperRole.Permissions
+                AllPermissions
             },
         };
 }
