@@ -9,8 +9,8 @@ public class MediaItem
     public string Title { get; set; } = "";
     public MediaType Type { get; set; }
     public string Year { get; set; } = "";
-    public string Subtitle { get; set; } = "";
-    public string RatingText { get; set; } = "";
+    public string Creator { get; set; } = "";
+    public double OverallRating { get; set; }
     public double Progress { get; set; }
     public string ProgressText { get; set; } = "";
     public Color AccentColor { get; set; } = Colors.White;

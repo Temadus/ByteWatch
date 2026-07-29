@@ -45,8 +45,7 @@ public class MediaService
         if(filter.MinRating != null)
         {
             items = items
-                .Where(x => double.TryParse(x.RatingText?.Replace("★", "").Trim(), out var r)
-                    && r >= filter.MinRating)
+                .Where(x => x.OverallRating >= filter.MinRating)
                 .ToList();
         }
 
@@ -81,10 +80,12 @@ public class MediaService
                 Title = media.Title,
                 Type = media.Type,
                 Year = media.Year ?? "",
-                Subtitle = media.Subtitle,
-                RatingText = media.RatingText,
-                Progress = media.Progress,
-                ProgressText = media.ProgressText,
+
+                Creator = media.Creator ?? "",
+                OverallRating = media.OverallRating,
+                Progress = 0,
+                ProgressText = "",
+                
                 PosterUrl = media.PosterUrl,
 
                 Command = new Command(async () =>

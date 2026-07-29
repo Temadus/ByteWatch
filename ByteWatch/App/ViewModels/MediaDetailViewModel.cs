@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using ByteWatch.App.Data;
-using ByteWatch.Shared.DTOs;
+using ByteWatch.Shared.DTOs.Media;
 using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.App.ViewModels;

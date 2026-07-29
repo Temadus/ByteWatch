@@ -1,4 +1,4 @@
-using ByteWatch.Shared.DTOs;
+using ByteWatch.Shared.DTOs.Media;
 
 namespace ByteWatch.App.Data;
 
