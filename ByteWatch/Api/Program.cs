@@ -18,6 +18,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using ByteWatch.Api.Interfaces.Media.ExternalMedia;
 using ByteWatch.Api.Identity.Authorization;
+using ByteWatch.Api.Interfaces.Friends;
+using ByteWatch.Api.Services.Friends;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -104,6 +106,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IMediaRepository, MediaRepository>();
 builder.Services.AddScoped<IMediaService, MediaService>();
 builder.Services.AddScoped<IUserMediaService, UserMediaService>();
+builder.Services.AddScoped<IFriendService, FriendService>();
 
 builder.Services.AddScoped<IExternalManager, ExternalMediaManager>();
 builder.Services.AddHttpClient<IExternalMediaProvider, TmdbProvider>();

@@ -58,6 +58,63 @@ namespace Api.Migrations
                     b.ToTable("Chapters");
                 });
 
+            modelBuilder.Entity("ByteWatch.Api.Entities.FriendConnectionEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserAId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserBId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserBId");
+
+                    b.HasIndex("UserAId", "UserBId")
+                        .IsUnique();
+
+                    b.ToTable("FriendConnections");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.FriendRequestEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ReceiverId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReceiverId");
+
+                    b.HasIndex("SenderId");
+
+                    b.ToTable("FriendRequests");
+                });
+
             modelBuilder.Entity("ByteWatch.Api.Entities.MediaEntity", b =>
                 {
                     b.Property<string>("Id")
@@ -500,6 +557,44 @@ namespace Api.Migrations
                     b.Navigation("Book");
                 });
 
+            modelBuilder.Entity("ByteWatch.Api.Entities.FriendConnectionEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Identity.ApplicationUser", "UserA")
+                        .WithMany()
+                        .HasForeignKey("UserAId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ByteWatch.Api.Identity.ApplicationUser", "UserB")
+                        .WithMany()
+                        .HasForeignKey("UserBId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("UserA");
+
+                    b.Navigation("UserB");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.FriendRequestEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Identity.ApplicationUser", "Receiver")
+                        .WithMany("ReceivedFriendRequests")
+                        .HasForeignKey("ReceiverId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ByteWatch.Api.Identity.ApplicationUser", "Sender")
+                        .WithMany("SentFriendRequests")
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Receiver");
+
+                    b.Navigation("Sender");
+                });
+
             modelBuilder.Entity("ByteWatch.Api.Entities.Movie.MovieDetailsEntity", b =>
                 {
                     b.HasOne("ByteWatch.Api.Entities.MediaEntity", "Media")
@@ -677,7 +772,11 @@ namespace Api.Migrations
 
             modelBuilder.Entity("ByteWatch.Api.Identity.ApplicationUser", b =>
                 {
+                    b.Navigation("ReceivedFriendRequests");
+
                     b.Navigation("RefreshSessions");
+
+                    b.Navigation("SentFriendRequests");
 
                     b.Navigation("UserMedias");
                 });

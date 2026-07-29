@@ -44,6 +44,12 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<UserMediaEpisodeEntity> UserMediaEpisodes =>
         Set<UserMediaEpisodeEntity>();
 
+    public DbSet<FriendRequestEntity> FriendRequests =>
+        Set<FriendRequestEntity>();
+
+    public DbSet<FriendConnectionEntity> FriendConnections =>
+        Set<FriendConnectionEntity>();
+
     public DbSet<RefreshTokenSession> RefreshTokenSessions =>
         Set<RefreshTokenSession>();
 
@@ -124,6 +130,40 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
             .HasForeignKey(x => x.EpisodeId)
             .OnDelete(DeleteBehavior.Cascade);
         #endregion
+        #endregion
+        #region Friends
+        modelBuilder.Entity<FriendRequestEntity>()
+            .HasOne(x => x.Sender)
+            .WithMany(x => x.SentFriendRequests)
+            .HasForeignKey(x => x.SenderId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<FriendRequestEntity>()
+            .HasOne(x => x.Receiver)
+            .WithMany(x => x.ReceivedFriendRequests)
+            .HasForeignKey(x => x.ReceiverId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+
+        modelBuilder.Entity<FriendConnectionEntity>()
+            .HasOne(x => x.UserA)
+            .WithMany()
+            .HasForeignKey(x => x.UserAId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<FriendConnectionEntity>()
+            .HasOne(x => x.UserB)
+            .WithMany()
+            .HasForeignKey(x => x.UserBId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<FriendConnectionEntity>()
+            .HasIndex(x => new
+            {
+                x.UserAId,
+                x.UserBId
+            })
+            .IsUnique();
         #endregion
         #region RefreshTokenSession
         modelBuilder.Entity<RefreshTokenSession>()
