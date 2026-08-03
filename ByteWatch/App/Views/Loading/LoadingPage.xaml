@@ -6,18 +6,20 @@
              
     <VerticalStackLayout
         HorizontalOptions="Center"
-        VerticalOptions="Center"
-        Spacing="20">
+        VerticalOptions="Center">
 
+        <Image
+            Source="splash.svg"
+            WidthRequest="128"
+            HeightRequest="128"/>
+        
         <ActivityIndicator
             IsRunning="True"
-            Color="White"
-            WidthRequest="50"
-            HeightRequest="50"/>
+            Color="White"/>
         
-        <Label  Text="ByteWatch wird geladen..."
-                TextColor="White"
-                HorizontalOptions="Center"/>
+        <Label  x:Name="StatusLabel"
+                Text="ByteWatch is starting..."
+                TextColor="White"/>
 
     </VerticalStackLayout>
 </ContentPage>

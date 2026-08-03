@@ -1,6 +1,6 @@
 using ByteWatch.App.Data;
+using ByteWatch.App.Interface.Navigation;
 using ByteWatch.App.Models;
-using ByteWatch.App.Services.Navigation;
 
 namespace ByteWatch.App.Services;
 

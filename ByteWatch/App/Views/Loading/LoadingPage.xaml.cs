@@ -1,19 +1,33 @@
+using System.Data;
 using ByteWatch.App.Services;
+using ByteWatch.App.Services.Initialization;
 
 namespace ByteWatch.App.Views;
 
 public partial class LoadingPage : ContentPage
 {
-    private readonly AppShell _shell;
+    #region Dependency injection
     private readonly StartupService _startupService;
-
-    public LoadingPage(StartupService startupService, AppShell shell)
+    private readonly StartupStatusService _statusService;
+    private readonly AppShell _shell;
+    public LoadingPage(StartupService startupService,StartupStatusService statusService, AppShell shell)
     {
         InitializeComponent();
-        Console.WriteLine("LoadingPage created");
         
         _startupService = startupService;
+        _statusService = statusService;
         _shell = shell;
+
+        _statusService.StatusChanged += UpdateStatus;
+    }
+    #endregion
+
+    private void UpdateStatus(string status)
+    {
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            StatusLabel.Text = status;
+        });
     }
 
     protected override async void OnAppearing()

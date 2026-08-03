@@ -1,4 +1,6 @@
-namespace ByteWatch.App.Services.Navigation;
+using ByteWatch.App.Services;
+
+namespace ByteWatch.App.Interface.Navigation;
 
 public interface INavigationService
 {
@@ -8,4 +10,7 @@ public interface INavigationService
 
     Task GoToMediaOverviewAsync(MediaFilter filter);
     Task GoToMediaDetailAsync(string mediaId);
+
+    Task ShowLoginAsync();
+    Task ShowMainAppAsync();
 }

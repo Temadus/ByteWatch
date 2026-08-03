@@ -1,11 +1,21 @@
 using System.Text.Json;
+using ByteWatch.App.Interface.Navigation;
+using ByteWatch.App.Views.Authentication;
 using ByteWatch.App.Views.Media;
 using ByteWatch.App.Views.Media.Detail;
+using ByteWatch.App.Views.Settings;
 
 namespace ByteWatch.App.Services.Navigation;
 
 public class NavigationService : INavigationService
 {
+    #region Dependency injection
+    private readonly IServiceProvider _serviceProvider;
+    public NavigationService(IServiceProvider serviceProvider)
+    {
+        _serviceProvider = serviceProvider;
+    }
+    #endregion
     public async Task GoToHomeAsync()
     {
         await Shell.Current.GoToAsync("//HomePage");
@@ -40,5 +50,26 @@ public class NavigationService : INavigationService
                 }
             }
         );
+    }
+
+    public Task ShowLoginAsync()
+    {
+        Application.Current!.Windows[0].Page = _serviceProvider.GetRequiredService<LoginPage>();
+
+        return Task.CompletedTask;
+    }
+
+    public Task ShowMainAppAsync()
+    {
+        Application.Current!.Windows[0].Page = _serviceProvider.GetRequiredService<AppShell>();
+
+        return Task.CompletedTask;
+    }
+
+    public Task ShowSettingsAsync()
+    {
+        Application.Current!.Windows[0].Page = _serviceProvider.GetRequiredService<SettingsPage>();
+
+        return Task.CompletedTask;
     }
 }

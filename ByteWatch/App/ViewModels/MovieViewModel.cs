@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using ByteWatch.App.Interface.Navigation;
 using ByteWatch.App.Models;
 using ByteWatch.App.Services;
-using ByteWatch.App.Services.Navigation;
 using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.App.ViewModels;
