@@ -58,6 +58,34 @@ namespace Api.Migrations
                     b.ToTable("Chapters");
                 });
 
+            modelBuilder.Entity("ByteWatch.Api.Entities.Book.UserMediaChapterEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ChapterId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("CurrentPage")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ProgressId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChapterId");
+
+                    b.HasIndex("ProgressId");
+
+                    b.ToTable("UserMediaChapterEntity");
+                });
+
             modelBuilder.Entity("ByteWatch.Api.Entities.FriendConnectionEntity", b =>
                 {
                     b.Property<string>("Id")
@@ -281,6 +309,30 @@ namespace Api.Migrations
                     b.ToTable("SeriesDetails");
                 });
 
+            modelBuilder.Entity("ByteWatch.Api.Entities.Series.UserMediaEpisodeEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EpisodeId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ProgressId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EpisodeId");
+
+                    b.HasIndex("ProgressId");
+
+                    b.ToTable("UserMediaEpisodes");
+                });
+
             modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaEntity", b =>
                 {
                     b.Property<string>("Id")
@@ -292,9 +344,6 @@ namespace Api.Migrations
                     b.Property<string>("MediaId")
                         .IsRequired()
                         .HasColumnType("TEXT");
-
-                    b.Property<double>("Progress")
-                        .HasColumnType("REAL");
 
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
@@ -315,29 +364,24 @@ namespace Api.Migrations
                     b.ToTable("UserMedia");
                 });
 
-            modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaEpisodeEntity", b =>
+            modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaProgressEntity", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("EpisodeId")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("UserMediaId")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<bool>("Watched")
-                        .HasColumnType("INTEGER");
+                    b.Property<double?>("WatchedSeconds")
+                        .HasColumnType("REAL");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EpisodeId");
+                    b.HasIndex("UserMediaId")
+                        .IsUnique();
 
-                    b.HasIndex("UserMediaId");
-
-                    b.ToTable("UserMediaEpisodes");
+                    b.ToTable("UserMediaProgressEntity");
                 });
 
             modelBuilder.Entity("ByteWatch.Api.Identity.ApplicationUser", b =>
@@ -557,6 +601,25 @@ namespace Api.Migrations
                     b.Navigation("Book");
                 });
 
+            modelBuilder.Entity("ByteWatch.Api.Entities.Book.UserMediaChapterEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Entities.Book.ChapterEntity", "Chapter")
+                        .WithMany()
+                        .HasForeignKey("ChapterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ByteWatch.Api.Entities.UserMediaProgressEntity", "Progress")
+                        .WithMany("Chapters")
+                        .HasForeignKey("ProgressId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Chapter");
+
+                    b.Navigation("Progress");
+                });
+
             modelBuilder.Entity("ByteWatch.Api.Entities.FriendConnectionEntity", b =>
                 {
                     b.HasOne("ByteWatch.Api.Identity.ApplicationUser", "UserA")
@@ -650,6 +713,23 @@ namespace Api.Migrations
                     b.Navigation("Media");
                 });
 
+            modelBuilder.Entity("ByteWatch.Api.Entities.Series.UserMediaEpisodeEntity", b =>
+                {
+                    b.HasOne("ByteWatch.Api.Entities.Series.EpisodeEntity", "Episode")
+                        .WithMany()
+                        .HasForeignKey("EpisodeId");
+
+                    b.HasOne("ByteWatch.Api.Entities.UserMediaProgressEntity", "Progress")
+                        .WithMany("Episodes")
+                        .HasForeignKey("ProgressId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Episode");
+
+                    b.Navigation("Progress");
+                });
+
             modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaEntity", b =>
                 {
                     b.HasOne("ByteWatch.Api.Entities.MediaEntity", "Media")
@@ -669,21 +749,13 @@ namespace Api.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaEpisodeEntity", b =>
+            modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaProgressEntity", b =>
                 {
-                    b.HasOne("ByteWatch.Api.Entities.Series.EpisodeEntity", "Episode")
-                        .WithMany()
-                        .HasForeignKey("EpisodeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("ByteWatch.Api.Entities.UserMediaEntity", "UserMedia")
-                        .WithMany("Episodes")
-                        .HasForeignKey("UserMediaId")
+                        .WithOne("Progress")
+                        .HasForeignKey("ByteWatch.Api.Entities.UserMediaProgressEntity", "UserMediaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Episode");
 
                     b.Navigation("UserMedia");
                 });
@@ -767,6 +839,13 @@ namespace Api.Migrations
 
             modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaEntity", b =>
                 {
+                    b.Navigation("Progress");
+                });
+
+            modelBuilder.Entity("ByteWatch.Api.Entities.UserMediaProgressEntity", b =>
+                {
+                    b.Navigation("Chapters");
+
                     b.Navigation("Episodes");
                 });
 

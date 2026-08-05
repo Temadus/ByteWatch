@@ -1,0 +1,65 @@
+<ContentView
+    x:Name="Root"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:ByteWatch.App.Controls.DetailPage"
+    xmlns:progress="clr-namespace:ByteWatch.App.Controls.DetailPage.Progress"
+    x:Class="ByteWatch.App.Views.Media.Detail.Sections.ProgressSection">
+    
+    <ContentView.Resources>
+
+        <progress:ProgressRowTemplateSelector
+            x:Key="ProgressTemplateSelector">
+            
+            <progress:ProgressRowTemplateSelector.MovieTemplate>
+                <DataTemplate>
+                    <progress:ProgressMovieRowControl/>
+                </DataTemplate>
+            </progress:ProgressRowTemplateSelector.MovieTemplate>
+
+            <progress:ProgressRowTemplateSelector.SeasonTemplate>
+                <DataTemplate>
+                    <progress:ProgressSeasonRowControl
+                        ToggleCommand="{Binding Progress.ToggleSeasonCommand, Source{x:Reference Root}}"/>
+                </DataTemplate>
+            </progress:ProgressRowTemplateSelector.SeasonTemplate>
+
+            <progress:ProgressRowTemplateSelector.EpisodeTemplate>
+                <DataTemplate>
+                    <Grid IsVisible="{Binding IsVisible}">
+                        <progress:ProgressEpisodeRowControl/>
+                    </Grid>
+                </DataTemplate>
+            </progress:ProgressRowTemplateSelector.EpisodeTemplate>
+
+            <progress:ProgressRowTemplateSelector.BookTemplate>
+                <DataTemplate>
+                    <progress:ProgressBookRowControl/>
+                </DataTemplate>
+            </progress:ProgressRowTemplateSelector.BookTemplate>
+
+            <progress:ProgressRowTemplateSelector.ChapterTemplate>
+                <DataTemplate>
+                    <progress:ProgressChapterRowControl/>
+                </DataTemplate>
+            </progress:ProgressRowTemplateSelector.ChapterTemplate>
+        
+        </progress:ProgressRowTemplateSelector>
+
+    </ContentView.Resources>
+    
+    <controls:CollapsibleSection
+        Title="Progress">
+
+        <controls:CollapsibleSection.SectionContent>
+
+            <CollectionView
+                ItemsSource="{Binding Progress.Rows, Source={x:Reference Root}}"
+                ItemTemplate="{StaticResource ProgressTemplateSelector}">
+            </CollectionView>
+
+        </controls:CollapsibleSection.SectionContent>
+
+    </controls:CollapsibleSection>
+
+</ContentView>

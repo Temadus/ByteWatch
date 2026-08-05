@@ -58,6 +58,7 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
         base.OnModelCreating(modelBuilder);
         
         #region Movie
+
         modelBuilder.Entity<MovieDetailsEntity>()
             .HasKey(x => x.Id);
 
@@ -67,7 +68,9 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
             .HasForeignKey<MovieDetailsEntity>(x => x.Id)
             .OnDelete(DeleteBehavior.Cascade);
         #endregion
+
         #region Series
+
         modelBuilder.Entity<SeriesDetailsEntity>()
             .HasKey(x => x.Id);
 
@@ -89,7 +92,9 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
             .HasForeignKey(x => x.SeasonId)
             .OnDelete(DeleteBehavior.Cascade);
         #endregion
+
         #region Book
+
         modelBuilder.Entity<BookDetailsEntity>()
             .HasKey(x => x.Id);
 
@@ -105,7 +110,9 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
             .HasForeignKey(x => x.BookMediaId)
             .OnDelete(DeleteBehavior.Cascade);
         #endregion
+
         #region UserMedia
+
         modelBuilder.Entity<UserMediaEntity>()
             .HasOne(x => x.User)
             .WithMany(x => x.UserMedias)
@@ -117,21 +124,31 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
             .WithMany(x => x.UserMedias)
             .HasForeignKey(x => x.MediaId)
             .OnDelete(DeleteBehavior.Cascade);
-        #region userMedia Episodes
+
+        #region UserMedia Progress
+
+        modelBuilder.Entity<UserMediaEntity>()
+            .HasOne(x => x.Progress)
+            .WithOne(x => x.UserMedia)
+            .HasForeignKey<UserMediaProgressEntity>(x => x.UserMediaId)
+            .OnDelete(DeleteBehavior.Cascade);
+
         modelBuilder.Entity<UserMediaEpisodeEntity>()
-            .HasOne(x => x.UserMedia)
+            .HasOne(x => x.Progress)
             .WithMany(x => x.Episodes)
-            .HasForeignKey(x => x.UserMediaId)
+            .HasForeignKey(x => x.ProgressId)
             .OnDelete(DeleteBehavior.Cascade);
-        
-        modelBuilder.Entity<UserMediaEpisodeEntity>()
-            .HasOne(x => x.Episode)
-            .WithMany()
-            .HasForeignKey(x => x.EpisodeId)
+
+        modelBuilder.Entity<UserMediaChapterEntity>()
+            .HasOne(x => x.Progress)
+            .WithMany(x => x.Chapters)
+            .HasForeignKey(x => x.ProgressId)
             .OnDelete(DeleteBehavior.Cascade);
         #endregion
         #endregion
+
         #region Friends
+
         modelBuilder.Entity<FriendRequestEntity>()
             .HasOne(x => x.Sender)
             .WithMany(x => x.SentFriendRequests)
@@ -165,7 +182,9 @@ public class ByteWatchDbContext : IdentityDbContext<ApplicationUser>
             })
             .IsUnique();
         #endregion
+
         #region RefreshTokenSession
+
         modelBuilder.Entity<RefreshTokenSession>()
             .HasOne(x => x.User)
             .WithMany(x => x.RefreshSessions)

@@ -1,6 +1,7 @@
 ﻿using ByteWatch.App.Configuration;
 using ByteWatch.App.Data;
-using ByteWatch.App.Interface.Navigation;
+using ByteWatch.App.Interfaces.Data;
+using ByteWatch.App.Interfaces.Navigation;
 using ByteWatch.App.Services;
 using ByteWatch.App.Services.Authentication;
 using ByteWatch.App.Services.Initialization;
@@ -40,11 +41,13 @@ public static class MauiProgram
 		builder.Services.AddHttpClient("ApiClient").AddHttpMessageHandler<AuthHttpHandler>();
 		
 		builder.Services.AddSingleton<IMediaDataSource, ApiMediaDataSource>();
+		builder.Services.AddSingleton<IUserMediaDataSource, ApiUserMediaDataSource>();
 		builder.Services.AddSingleton<UISettings>();
 		#endregion 
 
 		#region Services
 		builder.Services.AddSingleton<MediaService>();
+		builder.Services.AddSingleton<UserMediaService>();
 
 		builder.Services.AddSingleton<INavigationService, NavigationService>();
 

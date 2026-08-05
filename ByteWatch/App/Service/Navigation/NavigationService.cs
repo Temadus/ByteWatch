@@ -1,5 +1,5 @@
 using System.Text.Json;
-using ByteWatch.App.Interface.Navigation;
+using ByteWatch.App.Interfaces.Navigation;
 using ByteWatch.App.Views.Authentication;
 using ByteWatch.App.Views.Media;
 using ByteWatch.App.Views.Media.Detail;

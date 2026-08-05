@@ -9,6 +9,7 @@ public class ApiSettings
 
     public string Auth => $"{BaseUrl}/api/auth";
     public string Media => $"{BaseUrl}/api/media";
+    public string UserMedia => $"{BaseUrl}/api/usermedia";
     public string Friends => $"{BaseUrl}/api/friends";
     public string Users => $"{BaseUrl}/api/users";
 }

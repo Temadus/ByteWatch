@@ -1,5 +1,5 @@
 using System.Windows.Input;
-using ByteWatch.App.Interface.Navigation;
+using ByteWatch.App.Interfaces.Navigation;
 using ByteWatch.App.Services.Authentication;
 
 namespace ByteWatch.App.ViewModels.Authentication;

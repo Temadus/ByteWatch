@@ -1,0 +1,58 @@
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:ByteWatch.App.Controls.Common"
+    x:Class="ByteWatch.App.Controls.DetailPage.Progress.ProgressEpisodeRowControl">
+
+    <Grid
+        Padding="30,10,10,10"
+        ColumnDefinitions="*,Auto"
+        ColumnSpacing="10">
+
+        <VerticalStackLayout
+            Grid.Column="0"
+            Spacing="10">
+
+            <Grid
+                ColumnDefinitions="Auto,*,Auto"
+                ColumnSpacing="12">
+
+                <Label
+                    Grid.Column="0"
+                    Text="{Binding Title}"/>
+
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding Status}"
+                    HorizontalOptions="Center"/>
+
+                <Label
+                    Grid.Column="2"
+                    Text="{Binding CurrentText}"/>
+
+            </Grid>
+
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="10">
+
+                <ProgressBar
+                    Progress="{Binding Progress}"
+                    HeightRequest="8"/>
+
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding ProgressText}"/>
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+        <controls:PopupMenuButton
+            Grid.Column="1"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"/>
+
+    </Grid>
+
+</ContentView>

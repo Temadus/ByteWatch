@@ -12,13 +12,15 @@ public class AuthService
     private readonly TokenStorage _tokenStorage;
     private readonly AuthenticationState _state;
     private readonly ApiSettings _apiSettings;
+    private readonly UserMediaService _userMediaService;
 
-    public AuthService(IHttpClientFactory httpClientFactory, TokenStorage tokenStorage, AuthenticationState state, ApiSettings apiSettings)
+    public AuthService(IHttpClientFactory httpClientFactory, TokenStorage tokenStorage, AuthenticationState state, ApiSettings apiSettings, UserMediaService userMediaService)
     {
         _httpClient = httpClientFactory.CreateClient("ApiClient");
         _tokenStorage = tokenStorage;
         _state = state;
         _apiSettings = apiSettings;
+        _userMediaService = userMediaService;
     }
     #endregion
 
@@ -63,6 +65,8 @@ public class AuthService
         await _tokenStorage.SaveTokensAsync(result.Tokens!);
         _state.SetUser(result.User!);
 
+        await _userMediaService.InitializeAsync();
+
         return result;
     }
 
@@ -78,6 +82,7 @@ public class AuthService
         }
 
         _tokenStorage.Clear();
+        _userMediaService.Clear();
         _state.Logout();
     }
 
@@ -108,6 +113,8 @@ public class AuthService
             
         await _tokenStorage.SaveTokensAsync(result!.Tokens!);
         _state.SetUser(result.User!);
+        
+        await _userMediaService.InitializeAsync();
 
         return true;
     }

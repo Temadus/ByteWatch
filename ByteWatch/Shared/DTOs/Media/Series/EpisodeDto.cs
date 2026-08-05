@@ -2,6 +2,8 @@ namespace ByteWatch.Shared.DTOs.Media.Series;
 
 public class EpisodeDto
 {
+    public string Id { get; set; } = "";
+    
     public int EpisodeNumber { get; set; }
 
     public string? Title { get; set; }

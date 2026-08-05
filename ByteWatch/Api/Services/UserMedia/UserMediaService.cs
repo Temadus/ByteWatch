@@ -1,7 +1,11 @@
+using System.Xml;
 using ByteWatch.Api.Database;
 using ByteWatch.Api.Entities;
+using ByteWatch.Api.Entities.Book;
+using ByteWatch.Api.Entities.Series;
 using ByteWatch.Api.Interfaces.UserMedia;
 using ByteWatch.Api.Mappers.UserMedia;
+using ByteWatch.Shared.DTOs.Progress;
 using ByteWatch.Shared.DTOs.UserMedia;
 using ByteWatch.Shared.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -39,7 +43,7 @@ public class UserMediaService : IUserMediaService
             MediaId = dto.MediaId,
 
             Status = WatchStatus.Planned,
-            Progress = 0
+            Progress = new UserMediaProgressEntity()
         };
 
         _db.UserMedia.Add(userMedia);
@@ -101,8 +105,40 @@ public class UserMediaService : IUserMediaService
             userMedia.Status = dto.Status.Value;
         if (dto.UserRating.HasValue)
             userMedia.UserRating = dto.UserRating;
-        if (dto.Progress.HasValue)
-            userMedia.Progress = dto.Progress.Value;
+        if (dto.Progress != null)
+        {
+            userMedia.Progress ??= new UserMediaProgressEntity();
+
+            switch (dto.Progress.Type)
+            {
+                case ProgressType.Time:
+                    userMedia.Progress.WatchedSeconds = dto.Progress.Current;
+                    break;
+                
+                case ProgressType.Episodes:
+                    userMedia.Progress.Episodes = dto.Progress.Items
+                        .Select(x => new UserMediaEpisodeEntity
+                        {
+                            EpisodeId = x.Id,
+                            Status = x.Status
+                        })
+                        .ToList();
+                    break;
+
+                case ProgressType.Chapters:
+                    userMedia.Progress.Chapters = dto.Progress.Items
+                        .Select(x => new UserMediaChapterEntity
+                        {
+                            ChapterId = x.Id,
+                            Status = x.Status,
+                            CurrentPage = x.Progress.HasValue
+                                ? (int)x.Progress.Value
+                                : null
+                        })
+                        .ToList();
+                    break;
+            } 
+        }
 
         await _db.SaveChangesAsync();
         return UserMediaMapper.Map(userMedia);

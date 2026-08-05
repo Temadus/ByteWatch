@@ -15,9 +15,8 @@ public class UserMediaEntity
 
     public WatchStatus Status { get; set; }
     public double? UserRating { get; set; }
-    public double Progress { get; set; }
+
     public DateTime AddedAt { get; set; } = DateTime.UtcNow;
 
-    // Series progress
-    public List<UserMediaEpisodeEntity> Episodes { get; set; } = new();
+    public UserMediaProgressEntity? Progress { get; set; }
 }

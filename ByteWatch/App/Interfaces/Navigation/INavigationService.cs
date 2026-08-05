@@ -1,6 +1,6 @@
 using ByteWatch.App.Services;
 
-namespace ByteWatch.App.Interface.Navigation;
+namespace ByteWatch.App.Interfaces.Navigation;
 
 public interface INavigationService
 {

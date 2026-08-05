@@ -17,6 +17,8 @@
                 Description="{Binding Description}"/>
 
             <!-- User Progress -->
+            <sections:ProgressSection
+                Progress="{Binding Progress}"/>
 
             <!-- Information -->
 

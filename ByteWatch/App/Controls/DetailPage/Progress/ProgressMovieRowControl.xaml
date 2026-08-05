@@ -1,0 +1,70 @@
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:ByteWatch.App.Controls.Common"
+    x:Class="ByteWatch.App.Controls.DetailPage.Progress.ProgressMovieRowControl">
+    
+    <Grid
+        Padding="10"
+        ColumnDefinitions="*,Auto"
+        ColumnSpacing="10">
+
+        <VerticalStackLayout
+            Grid.Column="0"
+            Padding="10"
+            Spacing="10">
+            
+            <!-- upper row -->
+            <Grid
+                ColumnDefinitions="Auto,*,Auto,Auto"
+                ColumnSpacing="12">
+                
+                <!-- overall time -->
+                <Label
+                    Grid.Column="0"
+                    Text="{Binding TotalText}"
+                    VerticalOptions="Center"/>
+
+                <!-- Status -->
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding Status}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+
+                <!-- Current time -->
+                <Label
+                    Grid.Column="2"
+                    Text="{Binding CurrentText}"
+                    VerticalOptions="Center"/>
+            
+            </Grid>
+
+            <!-- Progressbar -->
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="10">
+                
+                <ProgressBar
+                    Grid.Column="0"
+                    Progress="{Binding Progress}"
+                    HeightRequest="8"/>
+
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding ProgressText}"
+                    VerticalOptions="Center"/>    
+            
+            </Grid>
+        
+        </VerticalStackLayout>
+
+        <!-- Menu -->
+        <controls:PopupMenuButton
+            Grid.Column="1"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"/>
+
+    </Grid>
+
+</ContentView>
