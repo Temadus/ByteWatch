@@ -31,20 +31,31 @@ public class UserMediaService
         return _userMedia.FirstOrDefault(x => x.MediaId == mediaId);
     }
 
-    public async Task<bool> AddAsync(string mediaId)
+    public async Task<UserMediaDto?> GetOrCreateAsync(string mediaId)
     {
-        var result = await _dataSource.AddUserMediaAsync(new CreateUserMediaDto
-        {
-            MediaId = mediaId
-        });
-        if (result == null)
-            return false;
+        var existing = GetByMediaId(mediaId);
+        if (existing != null)
+            throw new NotImplementedException();
+            //return existing;
+
+        if (existing == null)
+            throw new NotImplementedException();
         
-        _userMedia.Add(result);
+        var created = await _dataSource.AddUserMediaAsync(
+            new CreateUserMediaDto
+            {
+                MediaId = mediaId
+            }
+        );
 
-        return true;
+        if (created == null)
+            return null;
+
+        _userMedia.Add(created);
+
+        return created;
     }
-
+    
     public async Task<bool> UpdateAsync(string id, UpdateUserMediaDto dto)
     {
         var result = await _dataSource.UpdateUserMediaAsync(id, dto);

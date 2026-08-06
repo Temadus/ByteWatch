@@ -7,6 +7,7 @@ public interface IUserMediaService
     Task<UserMediaDto?> AddAsync(string userId, CreateUserMediaDto dto);
 
     Task<List<UserMediaDto>> GetMyMediaAsync(string userId);
+    Task<UserMediaDto?> GetByMediaAsync(string userId, string mediaId);
     Task<UserMediaDto?> GetAsync(string userId, string userMediaId);
 
     Task<UserMediaDto?> UpdateAsync(string userId, string userMediaId, UpdateUserMediaDto dto);

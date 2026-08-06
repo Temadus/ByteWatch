@@ -2,30 +2,40 @@
             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
             xmlns:controls="clr-namespace:ByteWatch.App.Controls"
             xmlns:sections="clr-namespace:ByteWatch.App.Views.Media.Detail.Sections"
+            xmlns:Popup="clr-namespace:ByteWatch.App.Controls.Common.Popup"
             x:Class="ByteWatch.App.Views.Media.Detail.MediaDetailPage"
             BackgroundColor="{DynamicResource PageBackgroundColor}">
 
-    <ScrollView>
-        <VerticalStackLayout
-            Spacing="20"
-            Padding="20">
+    <Grid>
 
-            <!-- Header -->
-            <sections:MediaHeaderSection
-                Title="{Binding Title}"
-                PosterUrl="{Binding PosterUrl}"
-                Description="{Binding Description}"/>
+        <ScrollView>
+            <VerticalStackLayout
+                Spacing="20"
+                Padding="20">
 
-            <!-- User Progress -->
-            <sections:ProgressSection
-                Progress="{Binding Progress}"/>
+                <!-- Header -->
+                <sections:MediaHeaderSection
+                    Title="{Binding Title}"
+                    PosterUrl="{Binding PosterUrl}"
+                    Description="{Binding Description}"/>
 
-            <!-- Information -->
+                <!-- User Progress -->
+                <sections:ProgressSection
+                    Progress="{Binding Progress}"/>
 
-            <!-- Cast -->
+                <!-- Information -->
 
-            <!-- Friends -->
-            
-        </VerticalStackLayout>
-    </ScrollView>  
+                <!-- Cast -->
+
+                <!-- Friends -->
+                
+            </VerticalStackLayout>
+        </ScrollView> 
+
+        <!-- Global popup -->
+        <Popup:Popup
+            x:Name="GlobalPopup"/>
+
+    </Grid>
+
 </ContentPage>

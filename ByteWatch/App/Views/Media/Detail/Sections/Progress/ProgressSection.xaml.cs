@@ -14,7 +14,7 @@ public partial class ProgressSection : ContentView
             nameof(Progress),
             typeof(ProgressViewModel),
             typeof(ProgressSection),
-            new ProgressViewModel());
+            null);
 
     public ProgressViewModel Progress
     {

@@ -1,0 +1,39 @@
+<ContentView
+    x:Name="Root"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ByteWatch.App.Controls.Common.Popup.Popup"
+    IsVisible="{Binding IsOpen, Source={x:Reference Root}}">
+
+    <Grid
+        HorizontalOptions="Fill"
+        VerticalOptions="Fill">
+
+        <!-- Background -->
+        <BoxView
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+            Color="#80000000">
+        
+        <BoxView.GestureRecognizers>
+            <TapGestureRecognizer Tapped="BackgroundTapped"/>
+        </BoxView.GestureRecognizers>
+        
+        </BoxView>
+
+        <!-- Popup -->
+        <Border
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Padding="12"
+            BackgroundColor="{DynamicResource Gray600}"
+            StrokeShape="RoundRectangle 16">
+
+            <ContentPresenter
+                Content="{Binding PopupContent, Source={x:Reference Root}}"/>
+
+        </Border>
+
+    </Grid>
+
+</ContentView>

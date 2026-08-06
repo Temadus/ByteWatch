@@ -1,3 +1,4 @@
+using ByteWatch.App.Services;
 using ByteWatch.App.ViewModels.Progress;
 using ByteWatch.Shared.DTOs.Media;
 using ByteWatch.Shared.DTOs.UserMedia;
@@ -7,15 +8,15 @@ namespace ByteWatch.App.Mappers.Progress;
 
 public static class ProgressMapper
 {
-    public static ProgressViewModel Map(MediaDto media, UserMediaDto? userMedia)
+    public static ProgressViewModel Map(MediaDto media, UserMediaDto? userMedia, UserMediaService userMediaService)
     {
         return media.Type switch
         {
-            MediaType.Movie => MovieProgressMapper.Map(media, userMedia),
-            MediaType.Series => SeriesProgressMapper.Map(media, userMedia),
-            MediaType.Book => BookProgressMapper.Map(media, userMedia),
+            MediaType.Movie => MovieProgressMapper.Map(media, userMedia, userMediaService),
+            MediaType.Series => SeriesProgressMapper.Map(media, userMedia, userMediaService),
+            MediaType.Book => BookProgressMapper.Map(media, userMedia, userMediaService),
 
-            _ => new()
+            _ => new ProgressViewModel(userMediaService)
         };
     }
 }

@@ -1,7 +1,7 @@
 <ContentView
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:controls="clr-namespace:ByteWatch.App.Controls.Common"
+    xmlns:popup="clr-namespace:ByteWatch.App.Controls.Common.Popup"
     x:Class="ByteWatch.App.Controls.DetailPage.Progress.ProgressChapterRowControl">
 
     <Grid
@@ -48,7 +48,7 @@
 
         </VerticalStackLayout>
 
-        <controls:PopupMenuButton
+        <popup:PopupMenuButton
             Grid.Column="1"
             HorizontalOptions="Center"
             VerticalOptions="Center"/>

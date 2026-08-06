@@ -60,6 +60,19 @@ public class UserMediaController : ControllerBase
         
         return Ok(media);
     }
+    [HttpGet("media/{mediaId}")]
+    public async Task<ActionResult<UserMediaDto>> GetByMedia(string mediaId)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+            return Unauthorized();
+        
+        var media = await _userMediaService.GetByMediaAsync(userId, mediaId);
+        if (media == null)
+            return NotFound();
+
+        return Ok(media);
+    }
 
     [Authorize(Policy = UserMediaPermissions.DeleteOwn)]
     [HttpDelete("{userMediaId}")]

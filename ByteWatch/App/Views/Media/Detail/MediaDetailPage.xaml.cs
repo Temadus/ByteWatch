@@ -1,3 +1,4 @@
+using ByteWatch.App.Controls.Common.Popup;
 using ByteWatch.App.ViewModels;
 
 namespace ByteWatch.App.Views.Media.Detail;
@@ -14,6 +15,8 @@ public partial class MediaDetailPage : ContentPage
         InitializeComponent();
 
         BindingContext = _viewModel = viewModel;
+
+        PopupService.CurrentPopup = GlobalPopup;
     }
 
     public string MediaId

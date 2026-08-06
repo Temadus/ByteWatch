@@ -1,22 +1,91 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using ByteWatch.App.Mappers.Progress;
+using ByteWatch.App.Models.Progress;
 using ByteWatch.Shared.Enums;
 
 namespace ByteWatch.App.ViewModels.Progress;
 
 public class ProgressRowViewModel : INotifyPropertyChanged
 {
-    public string Title { get; set; } = "";
+    #region Core Data
+    public string? UserMediaId { get; set; } 
+    public string? MediaId { get; set; }
+    
     public ProgressRowType Type { get; set; }
-    public WatchStatus Status { get; set; }
+    
+    private WatchStatus _status;
+    public WatchStatus Status
+    {
+        get => _status;
+        set
+        {
+            if (_status == value)
+                return;
+            
+            _status = value;
+            OnPropertyChanged();
 
-    // Display left
+            ProgressChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+    
+    private double _current;
+    public double Current
+    {
+        get => _current;
+        set
+        {
+            if (_current == value)
+                return;
+            
+            _current = value;
+            CurrentText = ProgressTimeHelper.FormatSeconds(value);
+            OnPropertyChanged();
+
+            ProgressChanged?.Invoke(this,EventArgs.Empty);
+        }
+    }
+
+    public string? ParentKey { get; set; }
+    
+    public event EventHandler? ProgressChanged;
+    #endregion
+
+    #region Dispay
+    public string Title { get; set; } = "";
     public string TotalText { get; set; } = "";
+    
+    private string _currentText = "";
+    public string CurrentText
+    {
+        get => _currentText;
+        set
+        {
+            if (_currentText == value)
+                return;
+            
+            _currentText = value;
+            OnPropertyChanged();
+        }
+    }
 
-    // Display right
-    public string CurrentText { get; set; } = "";
-    public double Progress { get; set; }
+    private double _progress;
+    public double Progress
+    {
+        get => _progress;
+        set
+        {
+            if (_progress == value)
+                return;
+            
+            _progress = value;
+
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ProgressText));
+        }
+    }
     public string ProgressText => $"{Progress * 100:0}%";
 
     // for collapsible row
@@ -49,15 +118,29 @@ public class ProgressRowViewModel : INotifyPropertyChanged
     }
 
     public string Arrow => IsExpanded ? "▲" : "▼";
+    #endregion
 
-    public string? ParentKey { get; set; }
+    #region Processing
+    public ICommand? ToggleCommand { get; set; }
+    
+    public void SetInitialStatus(WatchStatus status)
+    {
+        _status = status;
+    }
 
+    public void ApplyProgress(ProgressUpdateData data)
+    {
+        Status = data.Status;
+        Current = data.Current;
+    }
+    #endregion
+
+    #region Infrastructure
     public event PropertyChangedEventHandler? PropertyChanged;
 
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
-
-    public ICommand? ToggleCommand { get; set; }
+    #endregion
 }

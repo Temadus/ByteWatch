@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using ByteWatch.App.Services;
 using ByteWatch.App.ViewModels.Progress;
 using ByteWatch.Shared.DTOs.Media;
 using ByteWatch.Shared.DTOs.Media.Series;
@@ -10,10 +11,10 @@ namespace ByteWatch.App.Mappers;
 
 public static class SeriesProgressMapper
 {
-    public static ProgressViewModel Map(MediaDto media, UserMediaDto? userMedia)
+    public static ProgressViewModel Map(MediaDto media, UserMediaDto? userMedia, UserMediaService userMediaService)
     {
         if (media.SeriesDetails == null)
-            return new();
+            return new ProgressViewModel(userMediaService);
         
         var progressItems = userMedia?.Progress?.Items ?? new();
         var rows = new ObservableCollection<ProgressRowViewModel>();
@@ -85,7 +86,7 @@ public static class SeriesProgressMapper
             }
         }
 
-        return new ProgressViewModel
+        return new ProgressViewModel(userMediaService)
         {
             Rows = rows
         };

@@ -1,4 +1,5 @@
 using ByteWatch.App.Mappers.Progress;
+using ByteWatch.App.Services;
 using ByteWatch.App.ViewModels.Progress;
 using ByteWatch.Shared.DTOs.Media;
 using ByteWatch.Shared.DTOs.UserMedia;
@@ -8,10 +9,10 @@ namespace ByteWatch.App.Mappers;
 
 public static class MovieProgressMapper
 {
-    public static ProgressViewModel Map(MediaDto media, UserMediaDto? userMedia)
+    public static ProgressViewModel Map(MediaDto media, UserMediaDto? userMedia, UserMediaService userMediaService)
     {
         if (media.MovieDetails == null)
-            return new();
+            return new ProgressViewModel(userMediaService);
 
         var totalSeconds =
             (media.MovieDetails.Hours * 3600)
@@ -24,20 +25,24 @@ public static class MovieProgressMapper
             ? 0
             : watchedSeconds / totalSeconds * 100;
 
-        return new ProgressViewModel
+        var row = new ProgressRowViewModel
         {
-            Rows =
-            {
-                new ProgressRowViewModel
-                {
-                    Type = ProgressRowType.Movie,
-                    Title = media.Title,
-                    Status = userMedia?.Status ?? WatchStatus.None,
-                    TotalText = ProgressTimeHelper.FormatSeconds(totalSeconds),
-                    CurrentText = ProgressTimeHelper.FormatSeconds(watchedSeconds),
-                    Progress = Math.Min(percentage / 100, 1)
-                }
-            }
+            MediaId = media.Id,
+            UserMediaId = userMedia?.Id,
+                    
+            Type = ProgressRowType.Movie,
+            Title = media.Title,
+
+            TotalText = ProgressTimeHelper.FormatSeconds(totalSeconds),
+            Progress = Math.Min(percentage / 100, 1)
         };
+        
+        row.SetInitialStatus(userMedia?.Status ?? WatchStatus.None);
+        row.Current = watchedSeconds;
+        var progress = new ProgressViewModel(userMediaService);
+        progress.Rows.Add(row);
+        progress.RegisterRow(row);
+
+        return progress;
     }
 }

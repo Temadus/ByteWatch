@@ -20,13 +20,15 @@ public class MediaDetailViewModel : INotifyPropertyChanged
     {
         _dataSource = dataSource;
         _userMediaService = userMediaService;
+
+        _progress = new ProgressViewModel(userMediaService);
     }
     #endregion
 
     #region Properties
     private MediaDto? _media;
     private UserMediaDto? _userMedia;
-    public ProgressViewModel _progress = new();
+    public ProgressViewModel _progress;
     public ProgressViewModel Progress
     {
         get => _progress;
@@ -88,12 +90,9 @@ public class MediaDetailViewModel : INotifyPropertyChanged
         
         _userMedia = _userMediaService.GetByMediaId(_media.Id);
 
-        Progress = ProgressMapper.Map(_media, _userMedia);
+        Progress = ProgressMapper.Map(_media, _userMedia, _userMediaService);
 
-        OnPropertyChanged(nameof(Progress));
-        OnPropertyChanged(nameof(HasUserMedia));
-
-        Progress = ProgressMapper.Map(_media, _userMedia);
+        Progress.SetMedia(_media.Id);
 
         OnPropertyChanged(nameof(Progress));
         OnPropertyChanged(nameof(HasUserMedia));

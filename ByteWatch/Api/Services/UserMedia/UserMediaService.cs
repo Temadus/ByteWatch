@@ -64,6 +64,18 @@ public class UserMediaService : IUserMediaService
             .Select(UserMediaMapper.Map)
             .ToList();
     }
+    public async Task<UserMediaDto?> GetByMediaAsync(string userId, string mediaId)
+    {
+        var userMedia = await _db.UserMedia
+            .Include(x => x.Media)
+            .FirstOrDefaultAsync(x =>
+                x.UserId == userId &&
+                x.MediaId == mediaId);
+        if (userMedia == null)
+            return null;
+        
+        return UserMediaMapper.Map(userMedia);
+    }
     public async Task<UserMediaDto?> GetAsync(string userId, string userMediaId)
     {
         var userMedia = await _db.UserMedia
