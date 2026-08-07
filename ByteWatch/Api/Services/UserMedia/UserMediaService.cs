@@ -107,6 +107,10 @@ public class UserMediaService : IUserMediaService
     {
         var userMedia = await _db.UserMedia
             .Include(x => x.Media)
+            .Include(x => x.Progress)
+                .ThenInclude(x => x.Episodes)
+            .Include(x => x.Progress)
+                .ThenInclude(x => x.Chapters)
             .FirstOrDefaultAsync(x =>
                 x.Id == userMediaId &&
                 x.UserId == userId);

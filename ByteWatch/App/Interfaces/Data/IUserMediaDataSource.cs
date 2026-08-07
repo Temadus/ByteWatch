@@ -1,4 +1,3 @@
-using ByteWatch.Shared.DTOs;
 using ByteWatch.Shared.DTOs.UserMedia;
 
 namespace ByteWatch.App.Interfaces.Data;

@@ -45,16 +45,11 @@ public class ProgressViewModel
         if (string.IsNullOrWhiteSpace(MediaId))
             return;
     
-        if (row.UserMediaId == null)
-        {
-            var userMedia  = await _userMediaService.GetOrCreateAsync(MediaId);
-            if (userMedia  == null)
-                return;
-
-            row.UserMediaId = userMedia.Id;
-        }
-        if (row.UserMediaId == null)
+        var userMedia  = await _userMediaService.GetOrCreateAsync(MediaId);
+        if (userMedia  == null)
             return;
+
+        row.UserMediaId = userMedia.Id;
 
         await _userMediaService.UpdateAsync(row.UserMediaId, new UpdateUserMediaDto
         {

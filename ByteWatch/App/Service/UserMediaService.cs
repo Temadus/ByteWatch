@@ -35,11 +35,7 @@ public class UserMediaService
     {
         var existing = GetByMediaId(mediaId);
         if (existing != null)
-            throw new NotImplementedException();
-            //return existing;
-
-        if (existing == null)
-            throw new NotImplementedException();
+            return existing;         
         
         var created = await _dataSource.AddUserMediaAsync(
             new CreateUserMediaDto
