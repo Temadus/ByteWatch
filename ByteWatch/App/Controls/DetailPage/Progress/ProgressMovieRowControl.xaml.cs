@@ -17,11 +17,11 @@ public partial class ProgressMovieRowControl : ContentView
         if (BindingContext is not ProgressRowViewModel row)
             return;
 
-        var menu = new ProgressionPopupMenu
-        {
-            CurrentStatus = row.Status,
-            CurrentProgress = row.Current
-        };
+        var menu = new ProgressionPopupMenu();
+        menu.CurrentStatus = row.Status;
+        menu.CurrentProgress = row.Current;
+        menu.MaximumProgressSeconds = row.TotalSeconds;
+        menu.Initialize();
 
         var popup = PopupService.Show(menu);
         if (popup == null)

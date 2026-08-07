@@ -88,6 +88,23 @@ public class ProgressRowViewModel : INotifyPropertyChanged
     }
     public string ProgressText => $"{Progress * 100:0}%";
 
+    private double _totalSeconds;
+    public double TotalSeconds
+    {
+        get => _totalSeconds;
+        set
+        {
+            if (_totalSeconds == value)
+                return;
+
+            _totalSeconds = value;
+            TotalText = ProgressTimeHelper.FormatSeconds(value);
+
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(TotalText));
+        }
+    }
+    
     // for collapsible row
     private bool _isExpanded;
     public bool IsExpanded

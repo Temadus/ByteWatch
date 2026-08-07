@@ -34,6 +34,7 @@ public static class MovieProgressMapper
             Title = media.Title,
 
             TotalText = ProgressTimeHelper.FormatSeconds(totalSeconds),
+            TotalSeconds = totalSeconds,
             Progress = Math.Min(percentage / 100, 1)
         };
         
