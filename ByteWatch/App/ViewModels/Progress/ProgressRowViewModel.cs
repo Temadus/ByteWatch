@@ -26,8 +26,6 @@ public class ProgressRowViewModel : INotifyPropertyChanged
             
             _status = value;
             OnPropertyChanged();
-
-            ProgressChanged?.Invoke(this, EventArgs.Empty);
         }
     }
     
@@ -41,10 +39,15 @@ public class ProgressRowViewModel : INotifyPropertyChanged
                 return;
             
             _current = value;
-            CurrentText = ProgressTimeHelper.FormatSeconds(value);
-            OnPropertyChanged();
 
-            ProgressChanged?.Invoke(this,EventArgs.Empty);
+            CurrentText = ProgressTimeHelper.FormatSeconds(value);
+
+            Progress = TotalSeconds <= 0
+                ? 0
+                : Math.Clamp(value / TotalSeconds, 0, 1);
+
+            OnPropertyChanged();
+            ProgressChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 
@@ -98,7 +101,12 @@ public class ProgressRowViewModel : INotifyPropertyChanged
                 return;
 
             _totalSeconds = value;
+
             TotalText = ProgressTimeHelper.FormatSeconds(value);
+
+            Progress = value <= 0
+                ? 0
+                : Math.Clamp(Current / value, 0, 1);
 
             OnPropertyChanged();
             OnPropertyChanged(nameof(TotalText));
@@ -149,6 +157,8 @@ public class ProgressRowViewModel : INotifyPropertyChanged
     {
         Status = data.Status;
         Current = data.Current;
+
+        ProgressChanged?.Invoke(this, EventArgs.Empty);
     }
     #endregion
 

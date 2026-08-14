@@ -57,6 +57,10 @@ public class UserMediaService : IUserMediaService
     {
         var userMedias = await _db.UserMedia
             .Include(x => x.Media)
+            .Include(x => x.Progress)
+                .ThenInclude(x => x.Episodes)
+            .Include(x => x.Progress)
+                .ThenInclude(x => x.Chapters)
             .Where(x => x.UserId == userId)
             .ToListAsync();
 
@@ -68,6 +72,10 @@ public class UserMediaService : IUserMediaService
     {
         var userMedia = await _db.UserMedia
             .Include(x => x.Media)
+            .Include(x => x.Progress)
+                .ThenInclude(x => x.Episodes)
+            .Include(x => x.Progress)
+                .ThenInclude(x => x.Chapters)
             .FirstOrDefaultAsync(x =>
                 x.UserId == userId &&
                 x.MediaId == mediaId);
@@ -80,6 +88,10 @@ public class UserMediaService : IUserMediaService
     {
         var userMedia = await _db.UserMedia
             .Include(x => x.Media)
+            .Include(x => x.Progress)
+                .ThenInclude(x => x.Episodes)
+            .Include(x => x.Progress)
+                .ThenInclude(x => x.Chapters)
             .FirstOrDefaultAsync(x =>
                 x.Id == userMediaId &&
                 x.UserId == userId);

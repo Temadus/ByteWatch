@@ -10,8 +10,6 @@ public partial class ProgressMovieRowControl : ContentView
         InitializeComponent();
     }
     
-    public event EventHandler<ProgressRowViewModel>? ProgressChanged;
-
     private void PopupButton_Clicked(object? sender, EventArgs e)
     {
         if (BindingContext is not ProgressRowViewModel row)
@@ -36,8 +34,6 @@ public partial class ProgressMovieRowControl : ContentView
             var data = menu.GetData();
 
             row.ApplyProgress(data);
-
-            ProgressChanged?.Invoke(this, row);
         };
 
         popup.Closing += handler;

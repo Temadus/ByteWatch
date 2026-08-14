@@ -97,22 +97,6 @@ public class UserMediaController : ControllerBase
         if (string.IsNullOrWhiteSpace(userId))
             return Unauthorized();
         
-            Console.WriteLine("=== USERMEDIA UPDATE ===");
-            Console.WriteLine($"UserMediaId: {userMediaId}");
-            Console.WriteLine($"Status: {dto.Status}");
-            Console.WriteLine($"UserRating: {dto.UserRating}");
-
-            if (dto.Progress != null)
-            {
-                Console.WriteLine($"Progress Type: {dto.Progress.Type}");
-                Console.WriteLine($"Progress Current: {dto.Progress.Current}");
-                Console.WriteLine($"Items Count: {dto.Progress.Items?.Count}");
-            }
-            else
-            {
-                Console.WriteLine("Progress: NULL");
-            }
-        
         var media = await _userMediaService.UpdateAsync(userId, userMediaId, dto);
         if (media == null)
             return NotFound();
