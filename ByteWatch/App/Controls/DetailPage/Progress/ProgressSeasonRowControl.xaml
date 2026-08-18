@@ -15,9 +15,10 @@
             Spacing="10">
             
             <Grid
-                ColumnDefinitions="Auto,Auto,*,Auto"
+                ColumnDefinitions="Auto,Auto,Auto,*,Auto"
                 ColumnSpacing="12">
                 
+                <!-- Arrow -->
                 <Grid
                     Grid.Column="0">
 
@@ -33,19 +34,30 @@
 
                 </Grid>
 
+                <!-- Season -->
                 <Label
                     Grid.Column="1"
                     Text="{Binding Title}"
                     FontAttributes="Bold"/>
 
+                <!-- Episode count -->
                 <Label
                     Grid.Column="2"
+                    Text="{Binding TotalText}"
+                    VerticalOptions="Center"/>
+
+                <!-- Status -->
+                <Label
+                    Grid.Column="3"
                     Text="{Binding Status}"
                     HorizontalOptions="Center"/>
 
+                <!-- Last watched episode -->
                 <Label
-                    Grid.Column="3"
-                    Text="{Binding TotalText}"/>    
+                    Grid.Column="4"
+                    Text="{Binding LastEpisodeText}"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End"/>    
             
             </Grid>
 
@@ -68,7 +80,8 @@
         <popup:PopupMenuButton
             Grid.Column="1"
             HorizontalOptions="Center"
-            VerticalOptions="Center"/>
+            VerticalOptions="Center"
+            Clicked="PopupButton_Clicked"/>
     
     </Grid>
 

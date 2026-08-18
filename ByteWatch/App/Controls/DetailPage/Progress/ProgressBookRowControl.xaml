@@ -52,7 +52,8 @@
         <popup:PopupMenuButton
             Grid.Column="1"
             HorizontalOptions="Center"
-            VerticalOptions="Center"/>
+            VerticalOptions="Center"
+            Clicked="PopupButton_Clicked"/>
 
     </Grid>
 

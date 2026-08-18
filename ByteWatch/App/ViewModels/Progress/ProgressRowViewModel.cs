@@ -113,6 +113,21 @@ public class ProgressRowViewModel : INotifyPropertyChanged
         }
     }
     
+    public int EpisodeNumber { get; set; }
+    public string EpisodeTitle { get; set; } = "";
+    private string _lastEpisodeText = "";
+    public string LastEpisodeText
+    {
+        get => _lastEpisodeText;
+        set
+        {
+            if (_lastEpisodeText == value)
+                return;
+            _lastEpisodeText = value;
+            OnPropertyChanged();
+        }
+    }
+    
     // for collapsible row
     private bool _isExpanded;
     public bool IsExpanded

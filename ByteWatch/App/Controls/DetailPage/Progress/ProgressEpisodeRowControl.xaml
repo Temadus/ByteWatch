@@ -14,24 +14,44 @@
             Spacing="10">
 
             <Grid
-                ColumnDefinitions="Auto,*,Auto"
+                ColumnDefinitions="Auto,Auto,*,Auto,Auto"
                 ColumnSpacing="12">
 
+                <!-- Episode number -->
                 <Label
                     Grid.Column="0"
-                    Text="{Binding Title}"/>
+                    Text="{Binding Title}"
+                    VerticalOptions="Center"/>
 
+                <!-- Episode length -->
                 <Label
                     Grid.Column="1"
-                    Text="{Binding Status}"
+                    Text="{Binding TotalText}"
                     HorizontalOptions="Center"/>
 
+                <!-- Episode title -->
                 <Label
                     Grid.Column="2"
-                    Text="{Binding CurrentText}"/>
+                    Text="{Binding EpisodeTitle}"
+                    VerticalOptions="Center"
+                    LineBreakMode="TailTruncation"/>
 
+                <!-- Status -->
+                <Label
+                    Grid.Column="3"
+                    Text="{Binding Status}"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"/>
+
+                <!-- Current watchtime -->
+                <Label
+                    Grid.Column="4"
+                    Text="{Binding CurrentText}"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End"/>
             </Grid>
 
+            <!-- Progress -->
             <Grid
                 ColumnDefinitions="*,Auto"
                 ColumnSpacing="10">
@@ -51,7 +71,8 @@
         <popup:PopupMenuButton
             Grid.Column="1"
             HorizontalOptions="Center"
-            VerticalOptions="Center"/>
+            VerticalOptions="Center"
+            Clicked="PopupButton_Clicked"/>
 
     </Grid>
 

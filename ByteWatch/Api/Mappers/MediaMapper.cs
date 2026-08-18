@@ -72,7 +72,12 @@ public static class MediaMapper
     {
         return new EpisodeDto
         {
+            Id = entity.Id,
             EpisodeNumber = entity.EpisodeNumber,
+
+            Title = entity.Title,
+            Description = entity.Description,
+
             Minutes = entity.Minutes,
             Seconds = entity.Seconds
         };
@@ -97,7 +102,7 @@ public static class MediaMapper
 
     public static MediaEntity ToEntity(MediaDto dto)
     {
-        return new MediaEntity
+        var media = new MediaEntity
         {
             Id = dto.Id,
             Title = dto.Title,
@@ -110,6 +115,23 @@ public static class MediaMapper
             Creator = dto.Creator,
             Tags = dto.Tags
         };
+
+        if (dto.Type == MediaType.Movie && dto.MovieDetails != null)
+        {
+            media.MovieDetails = CreateMovieDetails(dto.MovieDetails, media.Id);
+        }
+
+        if (dto.Type == MediaType.Series && dto.SeriesDetails != null)
+        {
+            media.SeriesDetails = CreateSeriesDetails(dto.SeriesDetails, media.Id);
+        }
+
+        if (dto.Type == MediaType.Book && dto.BookDetails != null)
+        {
+            media.BookDetails = CreateBookDetails(dto.BookDetails, media.Id);
+        }
+
+        return media;
     }
 
     public static MediaEntity ToEntity(CreateMediaDto dto)
@@ -164,9 +186,14 @@ public static class MediaMapper
 
             Seasons = dto.Seasons.Select(season => new SeasonEntity
             {
+                Id = $"{mediaId}-{season.SeasonNumber}",
+                SeriesMediaId = mediaId,
                 SeasonNumber = season.SeasonNumber,
+
                 Episodes = season.Episodes.Select(episode => new EpisodeEntity
                 {
+                    Id = $"{mediaId}-{season.SeasonNumber}-{episode.EpisodeNumber}",
+                    SeasonId = $"{mediaId}-{season.SeasonNumber}",
                     EpisodeNumber = episode.EpisodeNumber,
                     Minutes = episode.Minutes,
                     Seconds = episode.Seconds

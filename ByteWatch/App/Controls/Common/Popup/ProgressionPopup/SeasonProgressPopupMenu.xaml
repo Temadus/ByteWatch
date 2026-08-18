@@ -1,0 +1,21 @@
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ByteWatch.App.Controls.Common.Popup.SeasonProgressPopupMenu"
+    x:Name="Root">
+
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="15">
+
+        <Label
+            Text="Status"
+            FontAttributes="Bold"/>
+
+        <Picker
+            ItemsSource="{Binding StatusOptions, Source={x:Reference Root}}"
+            SelectedItem="{Binding CurrentStatus, Source={x:Reference Root}, Mode=TwoWay}"/>
+
+    </VerticalStackLayout>
+
+</ContentView>

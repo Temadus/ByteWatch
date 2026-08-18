@@ -27,24 +27,28 @@ public static class SeriesProgressMapper
             foreach (var episode in season.Episodes)
             {
                 var progress = progressItems.FirstOrDefault(x => x.Id == episode.Id);
-                var percentage = progress?.Status == WatchStatus.Completed
-                    ? 100
-                    : CalculateEpisodeProgress(progress, episode);
 
                 seasonEpisodes.Add(new ProgressRowViewModel
                 {
                     Type = ProgressRowType.Episode,
+                    MediaId = episode.Id,
+                    EpisodeNumber = episode.EpisodeNumber,
+                    EpisodeTitle = episode.Title ?? "",
                     Title = $"Episode {episode.EpisodeNumber}",
                     Status = progress?.Status ?? WatchStatus.Planned,
-                    TotalText = FormatEpisodeTime(episode),
-                    CurrentText = progress?.Progress != null
-                        ? FormatEpisodeTime(progress.Progress.Value)
-                        : "0m",
-                    Progress = Math.Min(percentage / 100, 1),
+                    Current = progress?.Progress ?? 0,
+                    TotalSeconds = ((episode.Minutes ?? 0) * 60) + (episode.Seconds ?? 0),
                     ParentKey = seasonKey,
                     IsVisible = false
                 });
             }
+
+            var lastWatchedEpisode = seasonEpisodes
+                .Where(x =>
+                    x.Status == WatchStatus.Watching ||
+                    x.Status == WatchStatus.Completed)
+                .OrderByDescending(x => x.EpisodeNumber)
+                .FirstOrDefault();
             
             var completed = seasonEpisodes.Count(x => x.Status == WatchStatus.Completed);
             var seasonProgress = seasonEpisodes.Count == 0
@@ -62,6 +66,7 @@ public static class SeriesProgressMapper
                         : WatchStatus.Planned,
                 TotalText = $"{seasonEpisodes.Count} Episodes",
                 CurrentText = $"{completed}/{seasonEpisodes.Count}",
+                LastEpisodeText = lastWatchedEpisode?.Title ?? "",
                 Progress = Math.Min(seasonProgress / 100, 1),
                 ParentKey = seasonKey,
                 IsExpanded = false,

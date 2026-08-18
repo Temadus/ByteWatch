@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using ByteWatch.App.Controls.Common.Popup;
 using ByteWatch.App.ViewModels.Progress;
 
 namespace ByteWatch.App.Controls.DetailPage.Progress;
@@ -28,5 +29,29 @@ public partial class ProgressSeasonRowControl : ContentView
         {
             season.ToggleCommand?.Execute(null);
         }
+    }
+
+    private void PopupButton_Clicked(object? sender, EventArgs e)
+    {
+        if (BindingContext is not ProgressRowViewModel row)
+            return;
+        
+        var menu = new SeasonProgressPopupMenu
+        {
+            CurrentStatus = row.Status
+        };
+
+        var popup = PopupService.Show(menu);
+        if (popup == null)
+            return;
+
+        EventHandler? handler = null;
+        handler += (_, _) =>
+        {
+            popup.Closing -= handler;
+            row.Status = menu.CurrentStatus;
+        };
+
+        popup.Closing += handler;
     }
 }
